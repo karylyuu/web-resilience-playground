@@ -10,6 +10,8 @@ export default defineConfig({
       "/api": {
         target: process.env.API_TARGET || "http://127.0.0.1:3000",
         changeOrigin: true,
+        // Lab control runs over a WebSocket at /api/lab/ws.
+        ws: true,
       },
     },
   },

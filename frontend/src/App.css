@@ -82,9 +82,6 @@ select {
 .wordmark > span {
   color: var(--accent);
 }
-.brand-period {
-  margin-left: 2px;
-}
 .site-header nav {
   display: flex;
   gap: 3px;
@@ -213,34 +210,6 @@ select {
   font-size: 22px;
   letter-spacing: -1px;
 }
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #a4c9b0;
-  box-shadow: 0 0 0 5px #a4c9b00b;
-}
-.status-dot.offline {
-  background: #e27b79;
-}
-.lab-status {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 8px 23px 14px;
-  font-size: 10px;
-  color: #b9c3bd;
-  border-bottom: 1px solid var(--line);
-}
-.lab-status > span:first-child {
-  color: #edba99;
-}
-.lab-status button {
-  margin-left: auto;
-  padding: 5px;
-  font-size: 10px;
-  border: 0;
-}
 .lab-tabs {
   display: flex;
   margin: 16px 22px 0;
@@ -262,128 +231,6 @@ select {
   margin-left: 6px;
   font-size: 10px;
   color: #f3b689;
-}
-.lab-intro {
-  font-size: 11px;
-  line-height: 1.8;
-  margin: 17px 23px 13px;
-  color: #a5b0a9;
-}
-.fault-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 0 22px;
-}
-.fault {
-  border: 1px solid #35413b;
-  border-radius: 7px;
-  padding: 11px;
-  background: #1b2420;
-}
-.fault.enabled {
-  border-color: #b77e5e;
-  background: #302922;
-}
-.fault-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.fault-title > span {
-  font-size: 9px;
-  color: #87958c;
-  font-variant-numeric: tabular-nums;
-}
-.fault-title button {
-  width: 30px;
-  height: 17px;
-  padding: 2px;
-  border-radius: 20px;
-  background: #49584f;
-  border: 0;
-}
-.fault-title button i {
-  display: block;
-  width: 13px;
-  height: 13px;
-  background: #d5e0d7;
-  border-radius: 50%;
-  transition: transform 0.2s;
-}
-.fault-title button[aria-checked="true"] {
-  background: #d39471;
-}
-.fault-title button[aria-checked="true"] i {
-  transform: translateX(13px);
-  background: #fff0e0;
-}
-.fault h3 {
-  font-size: 12px;
-  font-weight: 500;
-  margin: 9px 0 6px;
-}
-.fault summary {
-  color: #9ba99f;
-  font-size: 10px;
-  cursor: pointer;
-}
-.fault details p {
-  font-size: 11px;
-  color: #c4cec7;
-  line-height: 1.7;
-}
-.fault details small,
-.expiry {
-  display: block;
-  font-size: 9px;
-  color: #d4ad90;
-  margin-top: 6px;
-}
-.scope-note {
-  margin: 12px 23px;
-  font-size: 10px;
-  color: #98a59d;
-  line-height: 1.7;
-}
-.delay-setting {
-  display: block;
-  margin-top: 10px;
-  font-size: 10px;
-}
-.delay-setting input {
-  width: 100%;
-  margin-top: 6px;
-  font-size: 10px;
-  padding: 7px;
-}
-.mini-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 18px 22px 0;
-  padding-top: 16px;
-  border-top: 1px solid #39433c;
-  gap: 9px;
-}
-.mini-metrics span {
-  display: block;
-  font-size: 9px;
-  color: #a0ada4;
-}
-.mini-metrics strong {
-  display: block;
-  font-size: 20px;
-  margin-top: 5px;
-  font-weight: 450;
-  font-variant-numeric: tabular-nums;
-}
-.mini-metrics small {
-  font-size: 9px;
-  font-weight: 400;
-  color: #b1b9b3;
-}
-.lab-chart {
-  padding: 0 22px 16px;
 }
 .plot {
   margin: 18px 0 8px;
@@ -407,27 +254,11 @@ select {
   fill: #a7b1a9;
   font-size: 9px;
 }
-.plot .gridline {
-  stroke: #354139;
-  stroke-width: 0.6;
-}
-.transition-line {
-  stroke: #b99a77;
-  stroke-dasharray: 3 4;
-  opacity: 0.5;
-}
 .plot small {
   display: block;
   color: #9aa69d;
   font-size: 9px;
   line-height: 1.6;
-}
-.chart-empty {
-  height: 128px;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  color: #8c9a91;
 }
 .legend {
   display: flex;
@@ -465,25 +296,6 @@ table th i {
   color: #17251c;
   background: #c5d4c4;
 }
-.route-picker {
-  display: block;
-  padding: 14px 22px 0;
-  color: #acb9af;
-  font-size: 10px;
-}
-.route-picker select {
-  display: block;
-  width: 100%;
-  margin-top: 7px;
-  font-size: 11px;
-}
-.comparison {
-  padding: 5px 22px 15px;
-}
-.finding {
-  font-size: 12px;
-  line-height: 1.9;
-}
 .table-scroll {
   overflow-x: auto;
 }
@@ -505,43 +317,6 @@ th:first-child {
 }
 thead {
   color: #95a69a;
-}
-.success-bars {
-  margin: 18px 0 10px;
-}
-.success-bars > div {
-  display: grid;
-  grid-template-columns: 45px 1fr 58px;
-  align-items: center;
-  gap: 9px;
-  margin: 9px 0;
-  font-size: 10px;
-}
-.success-bars > div > div {
-  height: 5px;
-  border-radius: 3px;
-  background: #35423a;
-  overflow: hidden;
-}
-.success-bars i {
-  display: block;
-  height: 100%;
-}
-.success-bars b {
-  text-align: right;
-  font-weight: 400;
-}
-.recovery-note {
-  color: #c1b8da;
-  font-size: 11px;
-  line-height: 1.8;
-  margin-top: 16px;
-}
-.wide-button {
-  display: block;
-  width: calc(100% - 44px);
-  margin: 0 22px;
-  font-size: 11px;
 }
 .alert {
   padding: 12px;
@@ -586,86 +361,16 @@ thead {
   gap: 16px;
   align-items: center;
 }
-.report .comparison,
-.report .route-picker {
-  padding-left: 0;
-  padding-right: 0;
-}
-.report-charts,
-.report-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-}
 .report h3 {
   font-size: 15px;
   font-weight: 500;
-}
-.report-columns {
-  margin-top: 25px;
-}
-.event-list {
-  max-height: 320px;
-  overflow-y: auto;
-}
-.event-list article {
-  border-bottom: 1px solid #35463a;
-  padding: 12px 0;
-}
-.event-list small {
-  color: #9eafa2;
-  font-size: 9px;
-}
-.event-list b {
-  display: block;
-  margin: 7px 0;
-  font-size: 10px;
-  font-weight: 400;
-  overflow-wrap: anywhere;
-}
-.event-list p {
-  font-size: 11px;
-  line-height: 1.6;
-  margin: 5px 0;
 }
 .report-actions {
   display: flex;
   gap: 12px;
   margin-top: 25px;
 }
-.evidence-chain {
-  margin: 25px 0 30px;
-}
-.evidence-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-.evidence-steps > div {
-  padding: 16px;
-  background: #232e26;
-  border: 1px solid #40513f;
-  border-radius: 6px;
-}
-.evidence-steps span {
-  color: #d1b68e;
-  font-size: 10px;
-}
-.evidence-steps p,
-.mechanism-note {
-  font-size: 11px;
-  line-height: 1.8;
-}
-.mechanism-note {
-  border-left: 2px solid #7e9b82;
-  padding-left: 12px;
-  color: #c7cfbf;
-}
-@media (max-width: 600px) {
-  .evidence-steps {
-    grid-template-columns: 1fr;
-  }
-}
+
 .login-dialog {
   width: min(420px, calc(100% - 32px));
   border: 1px solid #464a43;
@@ -730,12 +435,6 @@ thead {
   .workspace {
     grid-template-columns: minmax(0, 1fr) 440px;
   }
-  .fault-grid {
-    gap: 11px;
-  }
-  .fault {
-    padding: 14px;
-  }
 }
 @media (max-width: 1100px) {
   .site-header {
@@ -749,10 +448,7 @@ thead {
     padding: 8px;
   }
   .workspace {
-    grid-template-columns: minmax(0, 1fr) 350px;
-  }
-  .fault-grid {
-    padding: 0 15px;
+    grid-template-columns: minmax(0, 1fr) 372px;
   }
   .lab-heading {
     padding-left: 15px;
@@ -783,24 +479,11 @@ thead {
     border: 0;
     border-bottom: 1px solid #435146;
   }
-  .fault-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .lab-chart,
-  .mini-metrics {
-    display: none;
-  }
-  .lab-intro {
-    margin: 10px 23px;
-  }
   .lab-heading {
     padding: 14px 23px 8px;
   }
   .lab-heading h2 {
     font-size: 18px;
-  }
-  .lab > .scope-note:last-child {
-    display: none;
   }
   .service-column {
     width: 100%;
@@ -818,30 +501,6 @@ thead {
   }
 }
 @media (max-width: 500px) {
-  .fault-grid {
-    gap: 5px;
-    padding: 0 12px;
-  }
-  .fault {
-    padding: 8px 6px;
-  }
-  .fault h3 {
-    font-size: 10px;
-    line-height: 1.6;
-  }
-  .fault summary {
-    font-size: 9px;
-  }
-  .fault-title > span {
-    display: none;
-  }
-  .fault-title {
-    justify-content: flex-end;
-  }
-  .report-charts,
-  .report-columns {
-    grid-template-columns: 1fr;
-  }
   .modal-backdrop {
     padding: 9px;
   }
@@ -864,86 +523,607 @@ thead {
 }
 
 /* Live timeline */
-.timeline {
-  margin: 14px 0 6px;
-  min-width: 0;
-}
-.timeline svg {
-  display: block;
-  width: 100%;
-}
-.timeline .gridline {
-  stroke: #354139;
-  stroke-width: 0.6;
-}
-.timeline .axis {
-  fill: #a7b1a9;
-  font-size: 10px;
-}
-.timeline .lane-title {
-  fill: #d8ded9;
-  font-size: 11px;
-}
-.timeline .band-label {
-  fill: #f6c3a4;
-  font-size: 10px;
-}
-.timeline figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin-top: 6px;
-  font-size: 10px;
-  color: #abb5ae;
-}
-.timeline figcaption i {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-right: 4px;
-}
-.timeline figcaption .pending {
-  color: #f6c3a4;
-}
 .report > h3 {
   margin: 26px 0 4px;
 }
 
 /* Before / during / after progress */
-.steps {
+
+/* ---- Lab panel v2: readable sizes, live strip first ---- */
+.report h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #dfe5e0;
+}
+
+/* Status strip */
+
+/* Fault cards: the whole top row is the switch */
+.switch {
+  flex-shrink: 0;
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 20px;
+  background: #49584f;
+  transition: background 0.15s;
+}
+.switch i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #d5e0d7;
+  transition: transform 0.15s;
+}
+.lab-tabs button {
+  font-size: 12.5px;
+}
+.lab-footer button {
+  font-size: 12px;
+}
+.report-row {
   display: flex;
-  gap: 6px;
-  list-style: none;
-  padding: 0;
-  margin: 4px 0 12px;
-  counter-reset: step;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 26px;
 }
-.steps li {
-  flex: 1;
-  font-size: 10px;
-  color: #8d9a92;
-  padding: 7px 8px;
-  border: 1px solid #39433c;
-  border-radius: 6px;
-  counter-increment: step;
+.report-row h3 {
+  margin: 0;
 }
-.steps li::before {
-  content: counter(step) " ";
-  color: #6f7c74;
+.report > h3 {
+  margin: 26px 0 10px;
 }
-.steps li.done {
-  color: #dfe7e1;
-  border-color: #6f9284;
-  background: #1f2b26;
+table {
+  font-size: 12.5px;
 }
-.steps li.done::before {
-  content: "✓ ";
-  color: #92bcb0;
+.muted {
+  font-size: 12px;
 }
-.pairs td.bad {
-  color: #ff8f98;
+td b,
+td span b {
+  font-weight: 600;
 }
-.pairs td {
-  white-space: nowrap;
+
+/* CPU / memory: whole PC vs. the lab server process */
+
+/* =======================================================================
+ * 밝은 서비스 셸 — 포털(왼쪽)은 실제 서비스처럼 밝게, 실험 패널(오른쪽)은
+ * 그대로 어둡게. 아래 규칙이 위의 어두운 기본값을 덮어쓴다.
+ * ===================================================================== */
+body {
+  background: #d9dcdf;
 }
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #dde0e4;
+  color: #17191c;
+  padding: 0 24px;
+  min-height: 56px;
+  gap: 26px;
+}
+.site-header .wordmark {
+  font-size: 22px;
+  color: #17191c;
+}
+.site-header .wordmark > span {
+  color: #0b7a44;
+}
+.site-header nav button {
+  color: #4a5157;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 18px 10px;
+  border-radius: 0;
+}
+.site-header nav button:hover:not(:disabled) {
+  background: transparent;
+  color: #17191c;
+}
+.site-header nav button.selected {
+  color: #0b7a44;
+  background: transparent;
+  box-shadow: inset 0 -2px #0b7a44;
+}
+.header-account {
+  font-size: 13px;
+  color: #4a5157;
+}
+.header-account time {
+  color: #6b7178;
+}
+.header-account button {
+  border-color: #cfd3d8;
+  color: #17191c;
+  padding: 7px 12px;
+}
+.header-account button:hover:not(:disabled) {
+  background: #f1f3f5;
+  border-color: #aeb3b9;
+}
+
+.service-column {
+  background: #eef0f2;
+  min-height: calc(100vh - 56px);
+}
+.service-boundary {
+  padding: 12px 26px 0;
+  color: #6b7178;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.service-boundary i {
+  background: #0b7a44;
+}
+.service-boundary button {
+  color: #4a5157;
+  font-size: 11px;
+}
+.service-boundary button:hover:not(:disabled) {
+  color: #0b7a44;
+  background: transparent;
+}
+.service-toolbar {
+  padding: 14px 26px 18px;
+}
+.search {
+  border: 2px solid #0b7a44;
+  border-radius: 3px;
+  background: #ffffff;
+  padding: 4px 6px 4px 14px;
+}
+.search > span {
+  color: #0b7a44;
+  font-size: 22px;
+}
+.search input {
+  color: #17191c;
+  font-size: 14px;
+}
+.search input::placeholder {
+  color: #9298a0;
+}
+.search:focus-within {
+  border-color: #0b7a44;
+  box-shadow: 0 0 0 2px #0b7a4433;
+}
+.search button {
+  color: #ffffff;
+  background: #0b7a44;
+  border-radius: 2px;
+  font-size: 13px;
+  padding: 8px 14px;
+}
+.search button:hover:not(:disabled) {
+  background: #096a3b;
+}
+.asset-warning {
+  padding: 12px 26px;
+  background: #fdf0d9;
+  color: #8a5a0a;
+  font-size: 13px;
+  border-bottom: 1px solid #f0dcae;
+}
+
+/* 포털 쪽 버튼 기본값(밝은 바탕) */
+.portal-skin button {
+  border-color: #cfd3d8;
+  color: #17191c;
+  border-radius: 3px;
+}
+.portal-skin button:hover:not(:disabled) {
+  background: #f1f3f5;
+  border-color: #aeb3b9;
+}
+.portal-skin input,
+.portal-skin textarea {
+  background: #ffffff;
+  border-color: #cfd3d8;
+  color: #17191c;
+  border-radius: 3px;
+}
+.portal-skin input::placeholder,
+.portal-skin textarea::placeholder {
+  color: #9298a0;
+}
+.portal-skin button:focus-visible,
+.portal-skin a:focus-visible,
+.portal-skin input:focus-visible,
+.portal-skin textarea:focus-visible {
+  outline: 2px solid #0b7a44;
+}
+.portal-skin .post-form button:not(:disabled),
+.portal-skin .section-heading button {
+  background: #0b7a44;
+  border-color: #0b7a44;
+  color: #ffffff;
+}
+.portal-skin .post-form button:not(:disabled):hover,
+.portal-skin .section-heading button:hover:not(:disabled) {
+  background: #096a3b;
+}
+
+/* 로그인 창도 밝게 */
+.login-dialog {
+  background: #ffffff;
+  border-color: #dde0e4;
+  color: #17191c;
+}
+.login-dialog h2 {
+  letter-spacing: -0.02em;
+  font-size: 26px;
+  font-weight: 700;
+}
+.login-dialog .muted {
+  color: #6b7178;
+}
+.login-dialog label {
+  color: #4a5157;
+}
+.login-dialog input {
+  background: #ffffff;
+  border-color: #cfd3d8;
+  color: #17191c;
+}
+.login-submit {
+  background: #0b7a44;
+  color: #ffffff;
+}
+.login-submit:hover:not(:disabled) {
+  background: #096a3b;
+}
+.login-dialog small {
+  color: #8a9099;
+}
+.dialog-close {
+  color: #6b7178;
+}
+.eyebrow {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .service-column {
+    min-height: 0;
+  }
+}
+
+/* =======================================================================
+ * 계측기 접기/펼치기 + 라이트·다크 테마
+ * ===================================================================== */
+.workspace.lab-closed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace.lab-closed .lab {
+  display: none;
+}
+.header-account .chip {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-color: #cfd3d8;
+  color: #4a5157;
+}
+.header-account .chip[aria-pressed="true"] {
+  border-color: #0b7a44;
+  color: #0b7a44;
+}
+@media (max-width: 820px) {
+  .header-account .chip {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+}
+
+/* ---- 다크 테마: 포털·셸을 어둡게 (계측기는 원래 어둡다) ---- */
+[data-theme="dark"] body {
+  background: #0c0e0f;
+}
+[data-theme="dark"] .site-header {
+  background: #14191a;
+  border-bottom-color: #28302e;
+  color: #e7e9e6;
+}
+[data-theme="dark"] .site-header .wordmark {
+  color: #e7e9e6;
+}
+[data-theme="dark"] .site-header .wordmark > span {
+  color: #45c98a;
+}
+[data-theme="dark"] .site-header nav button {
+  color: #9aa29c;
+}
+[data-theme="dark"] .site-header nav button:hover:not(:disabled) {
+  color: #e7e9e6;
+}
+[data-theme="dark"] .site-header nav button.selected {
+  color: #45c98a;
+  box-shadow: inset 0 -2px #2fae74;
+}
+[data-theme="dark"] .header-account {
+  color: #9aa29c;
+}
+[data-theme="dark"] .header-account time {
+  color: #7f8a83;
+}
+[data-theme="dark"] .header-account .chip,
+[data-theme="dark"] .header-account button {
+  border-color: #3a4240;
+  color: #e7e9e6;
+}
+[data-theme="dark"] .header-account .chip[aria-pressed="true"] {
+  border-color: #45c98a;
+  color: #45c98a;
+}
+[data-theme="dark"] .header-account button:hover:not(:disabled) {
+  background: #ffffff10;
+}
+[data-theme="dark"] .service-column {
+  background: #0f1213;
+}
+[data-theme="dark"] .service-boundary {
+  color: #818b85;
+}
+[data-theme="dark"] .service-boundary i {
+  background: #45c98a;
+}
+[data-theme="dark"] .search {
+  background: #181d1d;
+  border-color: #2fae74;
+}
+[data-theme="dark"] .search > span {
+  color: #45c98a;
+}
+[data-theme="dark"] .search input {
+  color: #e7e9e6;
+}
+[data-theme="dark"] .search input::placeholder {
+  color: #7f8a83;
+}
+[data-theme="dark"] .search button {
+  background: #2fae74;
+  color: #07140d;
+}
+[data-theme="dark"] .asset-warning {
+  background: #3a2e18;
+  color: #f0c58a;
+  border-bottom-color: #5a4a28;
+}
+[data-theme="dark"] .portal-skin button {
+  border-color: #3a4240;
+  color: #e7e9e6;
+}
+[data-theme="dark"] .portal-skin button:hover:not(:disabled) {
+  background: #ffffff10;
+}
+[data-theme="dark"] .portal-skin input,
+[data-theme="dark"] .portal-skin textarea {
+  background: #181d1d;
+  border-color: #3a4240;
+  color: #e7e9e6;
+}
+[data-theme="dark"] .portal-skin .section-heading button,
+[data-theme="dark"] .portal-skin .post-form button:not(:disabled) {
+  background: #2fae74;
+  border-color: #2fae74;
+  color: #07140d;
+}
+[data-theme="dark"] .login-dialog {
+  background: #14191a;
+  border-color: #28302e;
+  color: #e7e9e6;
+}
+[data-theme="dark"] .login-dialog .muted {
+  color: #9aa29c;
+}
+[data-theme="dark"] .login-dialog input {
+  background: #181d1d;
+  border-color: #3a4240;
+  color: #e7e9e6;
+}
+
+/* 통제된 측정 모드 토글 */
+
+/* 자동 반복 측정 패널 */
+.measure-run-btn {
+  width: 100%;
+  font-size: 12.5px;
+  padding: 10px;
+  background: #2f6f93;
+  border: 0;
+  color: #eaf4fb;
+}
+.measure-run-btn:hover:not(:disabled) {
+  background: #357aa3;
+}
+.measure-run-btn:disabled {
+  cursor: progress;
+}
+
+/* 방어 기법 A/B */
+
+/* =======================================================================
+ * 계측기(실험 패널) UI 개편 — 흰 포털에 어울리는 밝은 계기판 톤.
+ * 색은 변수로 두고, 다크 테마에선 자동으로 어두운 값으로 바뀐다(테마 연동).
+ * .lab 접두 선택자로 기존 어두운 규칙을 덮는다.
+ * ===================================================================== */
+.lab {
+  --lab-bg: #eef1f5;
+  --lab-surface: #ffffff;
+  --lab-ink: #1b1f24;
+  --lab-sub: #586069;
+  --lab-faint: #8b929b;
+  --lab-line: #e4e8ed;
+  --lab-line-strong: #d3d9e0;
+  --lab-accent: #2f6f93;
+  --lab-on-bg: #fff3e0;
+  --lab-on-ink: #a8650a;
+  --lab-ok: #1a8f5e;
+  --lab-wait: #c67a16;
+  --lab-fail: #d23b35;
+  background: var(--lab-bg);
+  color: var(--lab-ink);
+  border-left: 1px solid var(--lab-line-strong);
+  scrollbar-color: #c3ccd4 transparent;
+}
+:root[data-theme="dark"] .lab {
+  --lab-bg: #141a19;
+  --lab-surface: #1b2420;
+  --lab-ink: #e7e9e6;
+  --lab-sub: #9aa29c;
+  --lab-faint: #727b76;
+  --lab-line: #28312c;
+  --lab-line-strong: #333d37;
+  --lab-accent: #5aa9d6;
+  --lab-on-bg: #2d241d;
+  --lab-on-ink: #ffcf96;
+  --lab-ok: #6fd7a6;
+  --lab-wait: #f0b968;
+  --lab-fail: #f5a3a3;
+}
+
+.lab .lab-heading h2 {
+  color: var(--lab-ink);
+}
+.lab .lab-heading .eyebrow {
+  display: none;
+}
+
+/* 측정 모드 바 */
+
+/* 탭 */
+.lab .lab-tabs {
+  background: #e3e8ee;
+}
+:root[data-theme="dark"] .lab .lab-tabs {
+  background: #0e1312;
+}
+.lab .lab-tabs button {
+  color: var(--lab-sub);
+}
+.lab .lab-tabs button.active {
+  background: var(--lab-surface);
+  color: var(--lab-ink);
+  box-shadow: 0 1px 2px #0000000f;
+}
+.lab .lab-tabs small {
+  color: var(--lab-wait);
+}
+
+/* 최근 60초 제목 등 */
+.lab .report h3 {
+  color: var(--lab-ink);
+}
+
+/* 상태 스트립 */
+
+/* 자원 표(CPU/메모리) */
+
+/* 장애 카드 */
+.lab .switch {
+  background: #c7ced6;
+}
+:root[data-theme="dark"] .lab .switch {
+  background: #49584f;
+}
+
+/* 입력·선택·일반 버튼 */
+.lab input,
+.lab select,
+.lab textarea {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-line-strong);
+  color: var(--lab-ink);
+}
+.lab button {
+  color: var(--lab-ink);
+  border-color: var(--lab-line-strong);
+}
+.lab button:hover:not(:disabled) {
+  background: #00000008;
+}
+
+/* 표 */
+.lab table {
+  color: var(--lab-ink);
+}
+.lab th,
+.lab td {
+  border-bottom: 1px solid var(--lab-line);
+}
+.lab thead {
+  color: var(--lab-sub);
+}
+.lab .muted {
+  color: var(--lab-sub);
+}
+
+/* 타임라인 */
+
+/* 단계 표시 */
+
+/* 측정/방어 패널 */
+
+/* 바닥 버튼 */
+.lab .lab-footer {
+  border-top: 1px solid var(--lab-line);
+  background: var(--lab-surface);
+}
+:root[data-theme="dark"] .lab .lab-footer {
+  background: #17201b;
+}
+.lab .lab-footer button:nth-child(2) {
+  color: #0d2438;
+  background: var(--lab-accent);
+  border-color: var(--lab-accent);
+}
+.lab .alert {
+  background: #fdecea;
+  border: 1px solid #f1c4bf;
+  color: #a2302a;
+}
+:root[data-theme="dark"] .lab .alert {
+  background: #432b2b;
+  border-color: #8f5050;
+  color: #f2b9b2;
+}
+
+/* 상세 분석 모달 */
+.lab .report {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-line-strong);
+  color: var(--lab-ink);
+  box-shadow: 0 30px 100px #00000030;
+}
+.lab .report h2 {
+  color: var(--lab-ink);
+}
+.lab .report > p {
+  color: var(--lab-sub);
+}
+.lab .modal-backdrop {
+  background: #1b2430a8;
+}
+
+/* 결과를 평이하게 풀어 주는 설명 박스 */
+
+/* 자동측정·A/B 쉬운 설명 */
+
+/* 결함 탐지 알림 (최근 60초) */
+
+/* 장애 카드: 정답 판정 */
+
+/* 반복 검증 */
+.lab .verify {
+  margin: 14px 22px 8px;
+}
+.lab .verify h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.lab .measure-run-btn,
+.lab .lab-footer button:nth-child(2) {
+  color: #fff;
+}
+/* .lab .strip-cells i(바탕색)보다 뒤에서 상태 색을 다시 정한다. */

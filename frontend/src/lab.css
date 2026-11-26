@@ -1,0 +1,1011 @@
+/* 실험 패널: 내 PC, 장애 켜기, 반복 실험, 대응, 상세 진단. 색은 .lab 변수만 쓴다. */
+.lab {
+  --chart-1: #2a78d6;
+  --chart-2: #eb6834;
+  --chart-band: #c67a16;
+  --chart-rest: #b9c3cc;
+  --chart-ctl: #98a3ad;
+}
+:root[data-theme="dark"] .lab {
+  --chart-1: #3987e5;
+  --chart-2: #d95926;
+  --chart-band: #f0b968;
+  --chart-rest: #4a544f;
+  --chart-ctl: #6f7a74;
+}
+
+/* ---- 머리글 ---- */
+.lab .lab-heading {
+  padding: 18px 22px 12px;
+}
+.lab .lab-heading h2 {
+  margin: 0;
+}
+.lab .link-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--lab-sub);
+  font-variant-numeric: tabular-nums;
+}
+.lab .link-state i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lab-ok);
+}
+.lab .link-state.offline i {
+  background: var(--lab-fail);
+}
+.lab .fixed-data {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lab .fixed-data button {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+/* ---- 내 PC ---- */
+.lab .pc {
+  min-height: 92px;
+  padding: 10px 22px 12px;
+  border-top: 1px solid var(--lab-line);
+}
+.lab h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lab-ink);
+}
+.lab h3 small {
+  margin-left: 8px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--lab-sub);
+}
+.lab .pc-row {
+  display: grid;
+  grid-template-columns: 40px minmax(40px, 1fr) 54px 104px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--lab-sub);
+}
+.lab .pc-row b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lab-ink);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.lab .pc-row small {
+  font-size: 11.5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.lab .pc-row small i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--chart-2);
+}
+.lab .meter {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--lab-line);
+  overflow: hidden;
+}
+.lab .meter i {
+  display: block;
+  transition: width 0.4s;
+}
+.lab .meter .server {
+  background: var(--chart-2);
+}
+.lab .meter .rest {
+  background: var(--chart-rest);
+}
+.lab .lab-tabs {
+  margin-top: 4px;
+}
+
+/* ---- 장애 켜기 ---- */
+.lab .fault-board {
+  display: grid;
+  gap: 12px;
+  padding: 14px 22px 12px;
+}
+.lab .fault-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.lab .fault-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 11px;
+  border: 1px solid var(--lab-line-strong);
+  border-radius: 6px;
+  background: var(--lab-surface);
+  text-align: left;
+}
+.lab .fault-card.wide {
+  width: 100%;
+}
+.lab .fault-card:hover:not(:disabled) {
+  background: var(--lab-surface);
+  border-color: var(--lab-faint);
+}
+.lab .fault-card.on,
+.lab .fault-card.on:hover:not(:disabled) {
+  border-color: var(--lab-wait);
+  background: var(--lab-on-bg);
+}
+.lab .fault-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lab .fault-top b {
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--lab-ink);
+}
+.lab .fault-do {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--lab-sub);
+}
+.lab .fault-left {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lab-on-ink);
+  font-variant-numeric: tabular-nums;
+}
+.lab .fault-card[aria-checked="true"] .switch,
+:root[data-theme="dark"] .lab .fault-card[aria-checked="true"] .switch {
+  background: #e08a52;
+}
+.lab .fault-card[aria-checked="true"] .switch i {
+  transform: translateX(16px);
+}
+.lab .release {
+  justify-self: end;
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.lab .fault-board h3 {
+  display: flex;
+  align-items: center;
+}
+.lab .fault-board h3 select,
+.lab .fault-board h3 em {
+  margin-left: auto;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+}
+.lab .fault-board h3 select {
+  padding: 3px 6px;
+}
+.lab .fault-board h3 em {
+  color: var(--lab-sub);
+}
+.lab .kinds-tabs {
+  margin-top: 10px;
+}
+
+/* ---- 영향 범위 ---- */
+.lab .reach {
+  padding: 4px 22px 12px;
+}
+.lab .reach ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lab .reach li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 8px;
+  border-left: 3px solid var(--lab-line-strong);
+  font-size: 12.5px;
+}
+.lab .reach li + li {
+  margin-top: 2px;
+}
+.lab .reach li b {
+  font-weight: 400;
+  color: var(--lab-ink);
+}
+.lab .reach li em {
+  margin-left: 8px;
+  font-size: 11.5px;
+  font-style: normal;
+  color: var(--lab-on-ink);
+}
+.lab .reach li span {
+  color: var(--lab-sub);
+  font-variant-numeric: tabular-nums;
+}
+.lab .reach li.ok {
+  border-color: var(--lab-ok);
+}
+.lab .reach li.slow {
+  border-color: var(--lab-wait);
+}
+.lab .reach li.fail {
+  border-color: var(--lab-fail);
+}
+.lab .reach li.slow span {
+  font-weight: 600;
+  color: var(--lab-on-ink);
+}
+.lab .reach li.fail span {
+  font-weight: 600;
+  color: var(--lab-fail);
+}
+.lab .matrix td small,
+.lab .matrix th small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--lab-sub);
+}
+.lab .matrix td.slow b {
+  color: var(--lab-on-ink);
+}
+.lab .matrix td.fail b {
+  color: var(--lab-fail);
+}
+.lab .matrix tbody tr.total th,
+.lab .matrix tbody tr.total td {
+  border-top: 2px solid var(--lab-line-strong);
+}
+.lab .impact-says {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ---- 대조군과 실험군 ---- */
+.lab .compare {
+  padding: 4px 22px 14px;
+}
+.lab .compare.inline {
+  padding: 12px 0 0;
+}
+.lab .compare.inline th:first-child {
+  width: 124px;
+}
+.lab .compare table,
+.lab .score,
+.lab .plan {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.lab .compare th,
+.lab .compare td,
+.lab .score th,
+.lab .score td {
+  padding: 6px 4px;
+  white-space: normal;
+  border-bottom: 1px solid var(--lab-line);
+  text-align: left;
+  vertical-align: top;
+  color: var(--lab-ink);
+  font-variant-numeric: tabular-nums;
+}
+.lab .compare table {
+  table-layout: fixed;
+}
+.lab .compare th:first-child {
+  width: 112px;
+  padding-left: 0;
+  white-space: nowrap;
+}
+.lab .compare tbody th,
+.lab .score tbody th {
+  font-weight: 400;
+  color: var(--lab-sub);
+}
+.lab .compare thead th,
+.lab .score thead th {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.lab .compare thead small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--lab-sub);
+}
+.lab .compare thead th.on {
+  color: var(--lab-on-ink);
+}
+.lab .compare tr.split th,
+.lab .compare tr.split td,
+.lab .plain-table tr.split th,
+.lab .plain-table tr.split td {
+  border-top: 2px solid var(--lab-line-strong);
+}
+.lab .compare .bad,
+.lab .score .bad {
+  font-weight: 600;
+  color: var(--lab-fail);
+}
+
+/* ---- 탐지 기록 ---- */
+.lab .incidents {
+  padding: 12px 22px;
+  border-top: 1px solid var(--lab-line);
+}
+.lab .incidents ol,
+.lab .incidents ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab .incidents > ol {
+  margin-top: 6px;
+  max-height: 340px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.lab .incidents > ol > li {
+  border-bottom: 1px solid var(--lab-line);
+}
+.lab .incident-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  width: 100%;
+  padding: 7px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 12.5px;
+}
+.lab .incident-head span {
+  color: var(--lab-fail);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.lab .incident-head small {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--lab-sub);
+  font-variant-numeric: tabular-nums;
+}
+.lab .incidents ul {
+  max-height: 168px;
+  margin-bottom: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  font-size: 12px;
+}
+.lab .incidents ul li {
+  display: grid;
+  grid-template-columns: 52px 78px 1fr;
+  gap: 6px;
+  padding: 3px 0;
+  line-height: 1.4;
+  color: var(--lab-ink);
+}
+.lab .incidents ul small,
+.lab .incidents ul em {
+  font-style: normal;
+  color: var(--lab-sub);
+  font-variant-numeric: tabular-nums;
+}
+.lab .incidents .muted {
+  margin: 6px 0 0;
+  font-size: 12px;
+}
+.lab .live-chart {
+  padding: 10px 22px 14px;
+  border-top: 1px solid var(--lab-line);
+}
+
+/* ---- 반복 실험, 대응 ---- */
+.lab .verify {
+  margin: 14px 22px 12px;
+  font-size: 12.5px;
+  color: var(--lab-ink);
+}
+.lab .verify .sub {
+  margin: 18px 0 8px;
+}
+.lab .plan {
+  margin-bottom: 12px;
+}
+.lab .plan th,
+.lab .plan td {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--lab-line);
+  text-align: left;
+  font-weight: 400;
+}
+.lab .plan th {
+  width: 64px;
+  font-weight: 600;
+}
+.lab .verify fieldset {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+}
+.lab .verify legend {
+  padding: 0;
+  font-weight: 600;
+}
+.lab .choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin: 6px 0 10px;
+}
+.lab .choices label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lab .choices input {
+  width: auto;
+  margin: 0;
+}
+.lab .fields {
+  display: flex;
+  gap: 10px;
+}
+.lab .fields label {
+  flex: 1;
+  min-width: 0;
+  color: var(--lab-sub);
+  font-size: 12px;
+}
+.lab .fields input,
+.lab .fields select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px;
+  font-size: 13px;
+}
+.lab .measure-run-btn {
+  color: #fff;
+}
+.lab .measure-run-btn.stop {
+  color: var(--lab-ink);
+  background: var(--lab-surface);
+}
+.lab .progress {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: var(--lab-line);
+  overflow: hidden;
+}
+.lab .progress i {
+  display: block;
+  height: 100%;
+  background: var(--chart-1);
+  transition: width 0.3s;
+}
+.lab .steps-log {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--lab-sub);
+}
+.lab .steps-log li {
+  padding: 3px 0;
+}
+.lab .steps-log li.now {
+  color: var(--lab-ink);
+  font-weight: 600;
+}
+.lab .steps-log li.bad {
+  color: var(--lab-fail);
+}
+.lab .result-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+.lab .result-head small {
+  font-size: 11.5px;
+  color: var(--lab-sub);
+}
+.lab .open-result {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px;
+  font-size: 13px;
+}
+
+/* ---- 반복 실험 결과 ---- */
+.lab .heading-actions {
+  display: flex;
+  gap: 8px;
+}
+.lab .heading-actions select {
+  padding: 6px 8px;
+}
+.lab .stat-row.setup b {
+  font-size: 17px;
+}
+.lab .headline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.lab .headline > div {
+  padding: 14px 16px;
+  border: 1px solid var(--lab-line-strong);
+  border-radius: 6px;
+}
+.lab .headline small {
+  font-size: 12.5px;
+  color: var(--lab-sub);
+}
+.lab .headline p {
+  display: flex;
+  gap: 32px;
+  margin: 8px 0 0;
+}
+.lab .headline span {
+  font-size: 13px;
+  color: var(--lab-sub);
+}
+.lab .headline span b {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--lab-ink);
+}
+.lab .headline .strong b {
+  color: var(--chart-1);
+}
+.lab .found-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px 24px;
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+.lab .methods {
+  margin-top: 14px;
+}
+.lab .methods .plain-table td {
+  white-space: normal;
+}
+.lab .report-page .found-title {
+  margin: 22px 0 10px;
+}
+.lab .found-bars small {
+  display: block;
+  margin: 2px 0 6px;
+  font-size: 12px;
+  color: var(--lab-sub);
+}
+.lab .found-row {
+  display: grid;
+  grid-template-columns: 76px 1fr 64px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--lab-sub);
+}
+.lab .found-row div {
+  height: 12px;
+  border-radius: 3px;
+  background: var(--lab-line);
+  overflow: hidden;
+}
+.lab .found-row i {
+  display: block;
+  height: 100%;
+}
+.lab .found-row em {
+  font-style: normal;
+  color: var(--lab-ink);
+  font-variant-numeric: tabular-nums;
+}
+.lab .found-row .wait,
+.lab .pair .wait,
+.lab .repeat-chart i.wait {
+  background: var(--chart-1);
+}
+.lab .found-row .srv,
+.lab .pair .srv,
+.lab .repeat-chart i.srv {
+  background: var(--chart-2);
+}
+.lab .repeat-chart i.ctl {
+  background: var(--chart-ctl);
+}
+.lab .condition {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--lab-line-strong);
+}
+.lab .report-page .condition h3 {
+  display: inline;
+  margin: 0;
+  font-size: 16px;
+}
+.lab .condition header small {
+  margin-left: 10px;
+  font-size: 12.5px;
+  color: var(--lab-sub);
+}
+.lab .condition .say {
+  margin: 8px 0 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--lab-ink);
+}
+.lab .condition-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 16px 28px;
+  align-items: start;
+}
+.lab .condition .plain-table th,
+.lab .condition .plain-table td {
+  padding: 7px 8px;
+}
+.lab .condition .plain-table tbody th {
+  font-weight: 400;
+  color: var(--lab-sub);
+}
+.lab .condition .kinds {
+  max-width: 520px;
+  margin-top: 14px;
+}
+.lab .repeat-chart {
+  min-width: 0;
+  margin: 0;
+}
+.lab .repeat-chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 14px;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+}
+.lab .repeat-chart .keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 12px;
+  color: var(--lab-sub);
+}
+.lab .repeat-chart .keys i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 2px;
+}
+.lab .repeat-chart svg {
+  display: block;
+  max-width: 100%;
+}
+.lab .repeat-chart .grid {
+  stroke: var(--lab-line);
+}
+.lab .repeat-chart .tick {
+  font-size: 11px;
+  fill: var(--lab-sub);
+}
+.lab .repeat-chart rect.ctl {
+  fill: var(--chart-ctl);
+}
+.lab .repeat-chart rect.wait {
+  fill: var(--chart-1);
+}
+.lab .repeat-chart rect.srv {
+  fill: var(--chart-2);
+}
+.lab .repeat-chart rect.hit {
+  fill: transparent;
+}
+.lab .repeat-chart rect.hit.on {
+  fill: var(--lab-line);
+  opacity: 0.6;
+}
+.lab .repeat-read {
+  min-height: 18px;
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--lab-ink);
+}
+.lab .tries {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.lab .tries > span {
+  margin-right: 6px;
+  color: var(--lab-sub);
+}
+.lab .tries button {
+  min-width: 38px;
+  padding: 4px 6px;
+  border: 1px solid var(--lab-line-strong);
+  border-radius: 4px;
+  font-size: 12px;
+}
+.lab .tries button.no {
+  border-color: var(--lab-fail);
+  color: var(--lab-fail);
+}
+.lab .tries button.open {
+  border-color: var(--lab-ink);
+  background: var(--lab-line);
+}
+.lab .trial-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px 28px;
+  margin-top: 12px;
+}
+.lab .trial-detail h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.lab .trial-detail h4 small {
+  font-weight: 400;
+  color: var(--lab-sub);
+}
+.lab .trial-detail ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 0 20px;
+  font-size: 12px;
+}
+.lab .trial-detail li > small {
+  color: var(--lab-sub);
+}
+.lab .more {
+  margin-top: 22px;
+  font-size: 12.5px;
+}
+.lab .more summary {
+  cursor: pointer;
+  color: var(--lab-sub);
+}
+.lab .pair {
+  display: grid;
+  gap: 4px;
+}
+.lab .pair > div {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  position: relative;
+  font-size: 11.5px;
+  color: var(--lab-sub);
+}
+.lab .pair > div > i {
+  grid-column: 2;
+  grid-row: 1;
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+}
+.lab .pair > div > b {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  font-weight: 600;
+  color: var(--lab-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 상세 진단 ---- */
+.lab .report-page {
+  color: var(--lab-ink);
+}
+.lab .report-page h3 {
+  margin: 24px 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.lab .stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.lab .stat-row > div {
+  padding: 12px 14px;
+  border: 1px solid var(--lab-line-strong);
+  border-radius: 6px;
+}
+.lab .stat-row small {
+  display: block;
+  font-size: 12px;
+  color: var(--lab-sub);
+}
+.lab .stat-row b {
+  font-size: 22px;
+  font-weight: 600;
+}
+.lab .stat-row .bad b {
+  color: var(--lab-fail);
+}
+.lab .report-say {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.lab .report-page .report-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.lab .report-page .report-row h3 {
+  margin: 0;
+}
+.lab .report-page .report-row select {
+  padding: 6px 8px;
+}
+.lab .chart-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.lab .time-chart {
+  min-width: 0;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.lab .time-chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0 0 2px;
+  font-size: 13px;
+  color: var(--lab-ink);
+}
+.lab .time-chart .keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 12px;
+  color: var(--lab-sub);
+}
+.lab .time-chart .keys i,
+.lab .time-chart .tip i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 2px;
+}
+.lab .time-chart .keys i.band {
+  background: color-mix(in srgb, var(--chart-band) 25%, transparent);
+}
+.lab .time-chart .keys i.mark {
+  background:
+    linear-gradient(45deg, transparent 42%, var(--lab-fail) 42% 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, var(--lab-fail) 42% 58%, transparent 58%);
+}
+.lab .time-chart .plot {
+  position: relative;
+}
+.lab .time-chart svg {
+  display: block;
+  max-width: 100%;
+  touch-action: pan-y;
+}
+.lab .time-chart rect.band {
+  fill: var(--chart-band);
+  opacity: 0.14;
+}
+.lab .time-chart .band-text {
+  font-size: 11px;
+  fill: var(--lab-sub);
+}
+.lab .time-chart .grid {
+  stroke: var(--lab-line);
+}
+.lab .time-chart .tick {
+  font-size: 11px;
+  fill: var(--lab-sub);
+}
+.lab .time-chart .line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.lab .time-chart .dot {
+  stroke: var(--lab-surface);
+  stroke-width: 1.5;
+}
+.lab .time-chart .cross line {
+  stroke: var(--lab-fail);
+  stroke-width: 2;
+}
+.lab .time-chart .hair {
+  stroke: var(--lab-faint);
+}
+.lab .time-chart .tip {
+  position: absolute;
+  top: 20px;
+  display: grid;
+  gap: 2px;
+  padding: 7px 10px;
+  border: 1px solid var(--lab-line-strong);
+  border-radius: 5px;
+  background: var(--lab-surface);
+  font-size: 12px;
+  color: var(--lab-ink);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.lab .time-chart .tip small {
+  color: var(--lab-sub);
+}
+.lab .plain-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.lab .plain-table th,
+.lab .plain-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--lab-line);
+  text-align: left;
+  vertical-align: middle;
+  color: var(--lab-ink);
+  white-space: nowrap;
+}
+.lab .plain-table thead th {
+  color: var(--lab-sub);
+  font-weight: 500;
+}
+.lab .plain-table td .pair {
+  min-width: 240px;
+}
+.lab .plain-table .reason {
+  white-space: normal;
+  color: var(--lab-sub);
+}
+.lab .answer {
+  display: inline-block;
+  margin-right: 8px;
+}

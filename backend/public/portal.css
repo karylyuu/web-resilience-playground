@@ -1,297 +1,474 @@
+/*
+ * 실험 대상 서비스(포털)의 겉모습. 이 파일은 "스타일 전달 실패" 장애로
+ * 일부러 끊어 볼 수 있는 자산이라, 끊기면 포털 본문만 브라우저 기본 모양으로
+ * 되돌아간다(헤더·실험 패널은 App.css라 그대로 남는다).
+ *
+ * 포털은 밝은 테마 = 실제 서비스. 오른쪽 실험 패널은 어두운 테마 = 관측 장비.
+ * 이 대비 자체가 "진짜 서비스 / 우리 계측기"를 구분하는 장치다.
+ */
 .portal-skin {
-  padding: 0 30px 40px;
-  animation: portal-enter 0.45s ease both;
+  --surface: #ffffff;
+  --ink: #17191c;
+  --sub: #595f66;
+  --faint: #8a9099;
+  --line: #e4e7ea;
+  --line-strong: #d4d8dd;
+  --link: #1a5fb4;
+  --brand: #0b7a44;
+  --up: #d23b35;
+  --down: #1a5fb4;
+  color: var(--ink);
+  padding: 18px 26px 48px;
 }
+.portal-skin a {
+  color: var(--link);
+}
+
+/* 섹션 제목: 왼쪽 브랜드색 막대 + 굵은 한글 제목 (포털식) */
 .portal-skin h2 {
-  font-size: clamp(25px, 3vw, 38px);
-  font-weight: 500;
-  letter-spacing: -1.5px;
-  margin: 8px 0 20px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  padding-left: 11px;
+  border-left: 4px solid var(--brand);
+  line-height: 1.2;
 }
-.portal-skin > section {
-  margin-bottom: 40px;
+.portal-skin .section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
 }
-.portal-skin .cover {
-  overflow: hidden;
-  position: relative;
-  background: #1b1e20;
-  border: 1px solid #353a3a;
+.portal-skin .section-heading h2 {
   margin-bottom: 0;
 }
-.portal-skin .cover-top,
-.portal-skin .cover-bottom {
-  padding: 20px 26px;
-  display: flex;
-  justify-content: space-between;
-  color: #969c98;
-  font-size: 8px;
-  letter-spacing: 0.12em;
-}
-.portal-skin .cover-body {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  align-items: center;
-  min-height: 350px;
-  padding: 20px 26px 30px;
-  position: relative;
-}
-.portal-skin .cover h1 {
-  font-size: clamp(48px, 5vw, 84px);
-  line-height: 0.94;
-  font-weight: 420;
-  letter-spacing: -0.055em;
-  margin: 25px 0;
-  position: relative;
-  z-index: 1;
-}
-.portal-skin .cover h1 em {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  color: #e8ba98;
-}
-.portal-skin .cover-copy {
+.portal-skin .section-heading button {
   font-size: 12px;
-  color: #b4b6af;
-  line-height: 1.9;
-  position: relative;
-  z-index: 1;
+  white-space: nowrap;
+  padding: 6px 11px;
 }
-.portal-skin .cover button {
+.portal-skin > section {
+  margin-bottom: 34px;
+}
+.portal-skin .eyebrow {
+  display: none;
+}
+.portal-skin .data-note {
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 6px 0;
+}
+.portal-skin .subheading {
+  margin: 30px 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  padding-left: 11px;
+  border-left: 4px solid var(--brand);
+}
+
+/* ============ 홈: 뉴스가 주인공, 나머지는 사이드 위젯 ============ */
+.portal-skin .home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 312px;
+  gap: 18px;
+  margin-bottom: 26px;
+  align-items: start;
+}
+.portal-skin .home-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 공통 타일(위젯) */
+.portal-skin .tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.portal-skin .tile > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.portal-skin .tile h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.portal-skin .tile-body {
+  flex: 1;
+  min-width: 0;
   padding: 12px 14px;
-  margin-top: 16px;
-  font-size: 10px;
-  background: #e7dac5;
-  color: #232726;
+}
+.portal-skin .tile-open {
+  align-self: stretch;
+  margin: 0;
+  padding: 9px 14px;
   border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+  color: var(--sub);
+  font-size: 12px;
+  background: #fafbfc;
 }
-.portal-skin .cover button span {
-  margin-left: 18px;
+.portal-skin .tile-open:hover {
+  color: var(--link);
+  background: #f3f6fa;
 }
-.portal-skin .cover-bottom {
-  border-top: 1px solid #343937;
+.portal-skin .tile small {
+  color: var(--faint);
+  font-size: 12px;
 }
-.portal-skin .cover-art {
-  position: relative;
-  width: 100%;
-  animation: gentle-float 8s ease-in-out infinite;
+.portal-skin .tile .muted {
+  color: var(--faint);
 }
-.portal-skin .cover-art img {
-  width: 100%;
-  height: 275px;
-  object-fit: contain;
+
+/* 홈 뉴스(주인공): 순위 매긴 촘촘한 목록 */
+.portal-skin .tile.news .tile-body {
+  padding: 4px 14px 8px;
 }
-.portal-skin .cover-art small {
-  display: block;
-  text-align: center;
-  color: #828c85;
-  font-size: 7px;
-  letter-spacing: 0.1em;
+.portal-skin .ranked {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.portal-skin .cover-art > span {
-  position: absolute;
-  inset: 45% 0 auto;
+.portal-skin .ranked li {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.portal-skin .ranked li:last-child {
+  border-bottom: 0;
+}
+.portal-skin .ranked .rank {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.portal-skin .ranked li:nth-child(n + 4) .rank {
+  color: var(--faint);
+}
+.portal-skin .ranked a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+.portal-skin .ranked a:hover {
+  text-decoration: underline;
+  color: var(--link);
+}
+.portal-skin .ranked .src {
   font-size: 11px;
-  color: #e9aa8d;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+/* 홈 시세 위젯 */
+.portal-skin .prices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.portal-skin .prices li {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.portal-skin .prices li:last-child {
+  border-bottom: 0;
+}
+.portal-skin .prices span {
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 700;
+}
+.portal-skin .prices b {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+.portal-skin .prices i {
+  font-style: normal;
+  font-size: 12px;
+  text-align: right;
+}
+
+/* 홈 카페 위젯 */
+.portal-skin .tile .posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.portal-skin .tile .posts li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.portal-skin .tile .posts li:last-child {
+  border-bottom: 0;
+}
+.portal-skin .tile .posts p {
+  margin: 0 0 3px;
+  font-size: 13px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 등락 색: 한국식(상승 빨강 / 하락 파랑) */
+.portal-skin .positive,
+.portal-skin .prices i.positive {
+  color: var(--up);
+}
+.portal-skin .negative,
+.portal-skin .prices i.negative {
+  color: var(--down);
+}
+
+/* 칸의 상태: 걸린 시간, 느림, 실패, 저장본 */
+.portal-skin .pill {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.portal-skin .pill.ok {
+  color: var(--faint);
+  font-weight: 500;
+}
+.portal-skin .pill.slow,
+.portal-skin .pill.waiting {
+  background: #fdf0d9;
+  color: #96570a;
+}
+.portal-skin .pill.fail {
+  background: #d23b35;
+  color: #fff;
+}
+.portal-skin .pill.saved {
+  background: #e6f0fb;
+  color: #1d5fa8;
+}
+.portal-skin .tile.slow,
+.portal-skin .tile.waiting {
+  border-color: #e0920e;
+  box-shadow: inset 3px 0 #e0920e;
+}
+.portal-skin .tile.fail {
+  border-color: #d23b35;
+  box-shadow: inset 3px 0 #d23b35;
+}
+.portal-skin .tile.saved {
+  border-color: #8db8e6;
+  box-shadow: inset 3px 0 #4a8fe0;
+}
+.portal-skin .tile-broken {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 96px;
+  padding: 12px 14px;
+  background: #fdf1f0;
   text-align: center;
 }
+.portal-skin .tile-broken b {
+  font-size: 15px;
+  color: #b3261e;
+}
+.portal-skin .tile-broken span {
+  font-size: 12.5px;
+  color: #8c4a45;
+}
+
+/* 홈 아래 바로가기 */
 .portal-skin .quick-links {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  border: 1px solid #383e3b;
-  border-top: 0;
-  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 30px;
+  background: var(--surface);
 }
 .portal-skin .quick-links button {
   border: 0;
-  border-right: 1px solid #383e3b;
+  border-right: 1px solid var(--line);
   border-radius: 0;
-  padding: 19px 13px;
+  padding: 14px 13px;
   text-align: left;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
 }
 .portal-skin .quick-links button:last-child {
   border-right: 0;
 }
+.portal-skin .quick-links button:hover {
+  background: #f3f6fa;
+}
 .portal-skin .quick-links small {
-  color: #727e74;
-  font-size: 8px;
+  color: var(--faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 .portal-skin .quick-links span {
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 700;
   white-space: nowrap;
 }
 .portal-skin .quick-links b {
   margin-left: auto;
   font-size: 12px;
   font-weight: 400;
+  color: var(--faint);
 }
-.portal-skin .pulse-card {
-  background: #1b2621;
-  border: 1px solid #3a4a3e;
-  border-radius: 7px;
-  padding: 18px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.portal-skin .pulse-card h3 {
-  font-size: 15px;
-  margin: 8px 0;
-  font-weight: 450;
-}
-.portal-skin .pulse-card p {
-  font-size: 10px;
-  color: #b6c4b8;
-}
-.portal-skin .pulse-card button {
-  font-size: 10px;
-}
-.portal-skin .pulse-card > small {
-  flex-basis: 100%;
-  color: #94a598;
-  font-size: 9px;
-}
-.portal-skin .section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.portal-skin .section-heading h2 {
-  margin-bottom: 8px;
-}
-.portal-skin .section-heading button {
-  font-size: 10px;
-  white-space: nowrap;
-}
-.portal-skin .news-section,
-.portal-skin .market-section {
-  margin-top: 38px;
-}
+
+/* ============ 뉴스 페이지: 세로 목록형 ============ */
 .portal-skin .news-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 13px;
-  margin-top: 22px;
+  gap: 0 24px;
+  margin-top: 10px;
+  border-top: 2px solid var(--ink);
+}
+.portal-skin .news-grid.compact {
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--line-strong);
 }
 .portal-skin .story {
-  display: block;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
   text-decoration: none;
-  border-top: 1px solid #454b46;
-  padding: 16px 18px 20px;
-  background: #191d1c;
-  transition:
-    background 0.2s,
-    transform 0.2s;
+  color: var(--ink);
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
 }
-.portal-skin .story:hover {
-  background: #272d28;
-  transform: translateY(-3px);
+.portal-skin .story:hover h3 {
+  text-decoration: underline;
+  color: var(--link);
 }
 .portal-skin .story-index {
-  display: flex;
-  justify-content: space-between;
-  font-family: Georgia, serif;
-  font-size: 30px;
-  color: #b6b8a7;
-  margin-bottom: 25px;
-}
-.portal-skin .story-index span {
-  font-family: sans-serif;
-  font-size: 18px;
-  color: #9aa491;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
 }
 .portal-skin .story small {
-  font-size: 9px;
-  color: #d3a889;
+  font-size: 11px;
+  color: var(--faint);
 }
 .portal-skin .story h3 {
-  font-size: 16px;
-  font-weight: 450;
-  line-height: 1.5;
-  margin: 10px 0 20px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  margin: 3px 0 5px;
+  padding: 0;
+  border: 0;
 }
 .portal-skin .story time {
-  font-size: 9px;
-  color: #9da399;
-}
-.portal-skin .data-note {
-  color: #a6ada6;
-  font-size: 10px;
-  line-height: 1.8;
+  font-size: 11px;
+  color: var(--faint);
 }
 .portal-skin .provider-notes {
-  font-size: 9px;
-  color: #8f9b91;
-  line-height: 1.8;
-  margin-top: 15px;
+  font-size: 11px;
+  color: var(--faint);
+  line-height: 1.9;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
+
+/* ============ 시세·환율 페이지 ============ */
 .portal-skin .ticker-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 10px;
 }
 .portal-skin .ticker {
-  background: #1d2521;
-  border: 1px solid #3c4b3e;
-  border-radius: 6px;
-  padding: 17px 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 15px;
 }
 .portal-skin .ticker p {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
-  color: #bec6b7;
-  margin: 0 0 24px;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+  margin: 0 0 14px;
 }
 .portal-skin .ticker p span {
-  font-size: 8px;
-  color: #8da08f;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--faint);
 }
 .portal-skin .ticker strong {
   display: block;
-  font-size: clamp(16px, 1.9vw, 24px);
-  font-weight: 450;
-  letter-spacing: -1px;
+  font-size: clamp(18px, 1.9vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 .portal-skin .ticker b {
   display: block;
-  margin-top: 9px;
-  font-size: 12px;
-  font-weight: 400;
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 700;
 }
 .portal-skin .ticker small {
   display: block;
-  margin-top: 20px;
-  color: #a1afa2;
-  font-size: 9px;
-}
-.portal-skin .positive {
-  color: #efa07b;
-}
-.portal-skin .negative {
-  color: #b0b7f0;
-}
-.portal-skin .subheading {
-  margin-top: 35px;
-  font-size: 19px;
-  font-weight: 500;
+  margin-top: 14px;
+  color: var(--faint);
+  font-size: 11px;
 }
 .portal-skin .fx-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
+  margin-top: 10px;
 }
 .portal-skin .fx-grid article {
-  padding: 25px;
-  background: #24241f;
-  border: 1px solid #494638;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
 }
 .portal-skin .fx-grid span,
 .portal-skin .fx-grid strong,
@@ -299,315 +476,671 @@
   display: block;
 }
 .portal-skin .fx-grid span {
-  font-size: 12px;
-  color: #cebc94;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
 }
 .portal-skin .fx-grid strong {
-  font-size: 26px;
-  margin: 14px 0;
-  font-weight: 450;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
 }
 .portal-skin .fx-grid small {
-  color: #aaa38c;
-  font-size: 10px;
+  color: var(--faint);
+  font-size: 11px;
 }
+
+/* ============ 공통 상태 표시 ============ */
 .portal-skin .service-error {
-  padding: 18px;
-  border-left: 2px solid #df9577;
-  background: #33251f;
-  margin: 15px 0;
-  font-size: 12px;
+  padding: 14px 16px;
+  border: 1px solid #f3c6c2;
+  border-left: 3px solid #d23b35;
+  background: #fdecea;
+  border-radius: 3px;
+  margin: 14px 0;
 }
 .portal-skin .service-error strong {
-  font-weight: 500;
+  font-weight: 700;
+  font-size: 13px;
 }
 .portal-skin .service-error p {
-  color: #ddbaaa;
-  font-size: 11px;
-  line-height: 1.8;
+  color: #a23029;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 6px 0 10px;
 }
 .portal-skin .service-error button {
-  font-size: 10px;
+  font-size: 12px;
 }
 .portal-skin .empty-state {
-  padding: 30px;
-  border: 1px dashed #424c43;
-  color: #a8b4a6;
-  font-size: 12px;
-  line-height: 1.8;
+  padding: 26px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 3px;
+  color: var(--sub);
+  font-size: 13px;
+  text-align: center;
+}
+.portal-skin .skeleton-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+.portal-skin .skeleton-row i {
+  display: block;
+  flex: 1;
+  height: 120px;
+  background: linear-gradient(110deg, #eef0f2, #e2e6ea, #eef0f2);
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.4s infinite;
+  border-radius: 3px;
+}
+
+/* ============ 지도 / 영상 ============ */
+.portal-skin .interactive-map {
+  height: 420px;
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  z-index: 0;
 }
 .portal-skin .coordinate-form {
   display: flex;
   gap: 10px;
-  align-items: end;
-  margin-top: 20px;
+  align-items: flex-end;
+  margin-top: 14px;
 }
 .portal-skin .coordinate-form label {
   flex: 1;
-  font-size: 10px;
+  font-size: 12px;
+  color: var(--sub);
 }
 .portal-skin .coordinate-form input {
   display: block;
   width: 100%;
-  margin-top: 7px;
+  margin-top: 6px;
 }
 .portal-skin .coordinate-form button {
-  font-size: 11px;
   white-space: nowrap;
 }
 .portal-skin .scope-label {
-  background: #252a26;
-  color: #b3bfb0;
-  padding: 15px;
-  font-size: 11px;
-  line-height: 1.8;
-  margin-top: 24px;
+  background: #f1f3f5;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--sub);
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 20px;
 }
 .portal-skin .video-frame {
-  aspect-ratio: 16/9;
-  background: #050505;
-  border: 1px solid #424442;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  overflow: hidden;
 }
 .portal-skin .video-frame iframe {
   width: 100%;
   height: 100%;
   border: 0;
+  display: block;
 }
 .portal-skin .video-caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-top: 12px;
 }
 .portal-skin .video-caption h3 {
-  font-size: 17px;
-  font-weight: 450;
+  font-size: 15px;
+  font-weight: 700;
 }
 .portal-skin .video-caption a {
-  font-size: 10px;
+  font-size: 12px;
 }
 .portal-skin .video-form {
   display: flex;
-  gap: 9px;
-  align-items: end;
-  margin-top: 20px;
+  gap: 10px;
+  align-items: flex-end;
+  margin-top: 16px;
 }
 .portal-skin .video-form label {
   flex: 1;
-  font-size: 11px;
+  font-size: 12px;
+  color: var(--sub);
 }
 .portal-skin .video-form input {
   display: block;
   width: 100%;
-  margin-top: 10px;
-  font-size: 11px;
+  margin-top: 6px;
 }
 .portal-skin .video-form button {
-  font-size: 11px;
   white-space: nowrap;
 }
+
+/* ============ 카페(커뮤니티) 페이지 ============ */
 .portal-skin .post-form {
-  padding: 24px;
-  background: #212923;
-  border: 1px solid #404e42;
-  margin: 25px 0;
-  border-radius: 8px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  margin: 14px 0 20px;
 }
 .portal-skin .post-form label {
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 700;
   display: block;
 }
 .portal-skin .post-form textarea {
   width: 100%;
-  height: 95px;
+  height: 84px;
   resize: vertical;
   display: block;
-  margin: 12px 0;
-  font-size: 12px;
-  line-height: 1.8;
-}
-.portal-skin .post-form button {
-  font-size: 11px;
-  background: #ccd7c4;
-  color: #273227;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.7;
 }
 .portal-skin .posts > article {
-  padding: 25px;
-  margin: 18px 0;
-  background: #1d231e;
-  border: 1px solid #37453a;
-  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
 }
 .portal-skin .posts article > div:first-child {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  align-items: baseline;
   gap: 12px;
+  font-size: 13px;
+}
+.portal-skin .posts article > div:first-child b {
+  font-weight: 700;
 }
 .portal-skin .posts time {
-  color: #8e9f90;
-  font-size: 9px;
+  color: var(--faint);
+  font-size: 11px;
 }
 .portal-skin .posts article > p {
   font-size: 14px;
   white-space: pre-wrap;
-  line-height: 1.9;
+  line-height: 1.75;
   overflow-wrap: anywhere;
+  margin: 10px 0 12px;
 }
-.portal-skin .posts button {
-  font-size: 10px;
+.portal-skin .posts article button {
+  font-size: 12px;
+  padding: 6px 12px;
 }
 .portal-skin .comments p {
-  font-size: 11px;
-  line-height: 1.8;
-  color: #b7c5b6;
-  padding: 10px 0;
-  border-top: 1px solid #354236;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--sub);
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
   overflow-wrap: anywhere;
+}
+.portal-skin .comments b {
+  color: var(--ink);
 }
 .portal-skin .comment-form {
   display: flex;
   gap: 8px;
-  margin-top: 15px;
+  margin-top: 12px;
 }
 .portal-skin .comment-form input {
   flex: 1;
   min-width: 0;
-  font-size: 11px;
+  font-size: 12px;
 }
+
+/* ============ 바닥글 ============ */
 .portal-skin .portal-footer {
-  padding-top: 30px;
-  margin-top: 50px;
-  border-top: 1px solid #343e34;
-  color: #8b998c;
-  font-size: 11px;
+  padding-top: 22px;
+  margin-top: 40px;
+  border-top: 1px solid var(--line-strong);
+  color: var(--faint);
+  font-size: 12px;
 }
 .portal-skin .portal-footer > span {
-  font-size: 23px;
-  color: #b8c3b4;
-  letter-spacing: -1px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
-.portal-skin .portal-footer small {
-  font-size: 9px;
-  line-height: 1.8;
+.portal-skin .portal-footer p {
+  margin: 6px 0 0;
+  font-size: 12px;
 }
-.portal-skin .skeleton-row {
-  display: flex;
-  gap: 12px;
-  margin-top: 20px;
-}
-.portal-skin .skeleton-row i {
-  display: block;
-  flex: 1;
-  height: 170px;
-  background: linear-gradient(110deg, #202923, #323d33, #202923);
-  background-size: 200% 100%;
-  animation: loading-shimmer 1.5s infinite;
-  border-radius: 5px;
-}
-@keyframes portal-enter {
-  from {
-    opacity: 0;
-    transform: translateY(7px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes gentle-float {
-  50% {
-    transform: translateY(-9px) rotate(2deg);
-  }
-}
+
 @keyframes loading-shimmer {
   to {
     background-position: -200% 0;
   }
 }
-@media (max-width: 1100px) {
-  .portal-skin {
-    padding: 0 22px 30px;
-  }
-  .portal-skin .cover-body {
+
+/* ============ 반응형 ============ */
+@media (max-width: 1240px) {
+  .portal-skin .home {
     grid-template-columns: 1fr;
   }
-  .portal-skin .cover-art {
-    position: absolute;
-    width: 42%;
-    right: -20px;
-    bottom: 25px;
-    opacity: 0.55;
+  .portal-skin .home-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
   }
-  .portal-skin .cover h1 {
-    font-size: 62px;
+}
+@media (max-width: 1100px) {
+  .portal-skin {
+    padding: 16px 18px 36px;
   }
-  .portal-skin .quick-links button {
-    padding: 17px 8px;
-  }
-  .portal-skin .quick-links small {
-    display: none;
+}
+@media (max-width: 760px) {
+  .portal-skin .news-grid {
+    grid-template-columns: 1fr;
   }
   .portal-skin .ticker-grid {
     grid-template-columns: 1fr;
   }
-  .portal-skin .ticker {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .portal-skin .ticker p {
-    margin-bottom: 0;
-  }
-  .portal-skin .ticker small {
-    margin-top: 0;
-  }
-}
-@media (max-width: 600px) {
-  .portal-skin {
-    padding: 0 20px 30px;
-  }
-  .portal-skin .cover h1 {
-    font-size: 60px;
-  }
-  .portal-skin .cover-body {
-    min-height: 370px;
-    padding-left: 20px;
-  }
-  .portal-skin .cover-art {
-    width: 45%;
-    right: -25px;
-    bottom: 20px;
-  }
-  .portal-skin .cover-top,
-  .portal-skin .cover-bottom {
-    padding: 17px 20px;
-    font-size: 7px;
-  }
-  .portal-skin .news-grid {
-    grid-template-columns: 1fr;
-  }
-  .portal-skin .quick-links span {
-    font-size: 10px;
-  }
-  .portal-skin .quick-links b {
-    display: none;
-  }
-  .portal-skin .coordinate-form {
-    flex-wrap: wrap;
-  }
   .portal-skin .fx-grid {
     grid-template-columns: 1fr;
   }
-  .portal-skin .video-form {
-    flex-direction: column;
-    align-items: stretch;
+  .portal-skin .quick-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .portal-skin .quick-links button {
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 560px) {
+  .portal-skin .home-side {
+    grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .portal-skin,
-  .portal-skin .cover-art,
-  .portal-skin .skeleton-row i {
+  .portal-skin .skeleton-row i,
+  .portal-skin .tile {
     animation: none;
+  }
+}
+
+/* 홈 뉴스 대표기사(리드) */
+.portal-skin .lead {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 8px 0 12px;
+  border-bottom: 2px solid var(--ink);
+}
+.portal-skin .lead small {
+  font-size: 12px;
+  color: var(--brand);
+  font-weight: 700;
+}
+.portal-skin .lead strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.portal-skin .lead:hover strong {
+  text-decoration: underline;
+  color: var(--link);
+}
+
+/* 홈 시세 위젯의 환율 */
+.portal-skin .rates {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--line-strong);
+}
+.portal-skin .rates li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 0;
+  font-variant-numeric: tabular-nums;
+}
+.portal-skin .rates span {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 700;
+}
+.portal-skin .rates b {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 바로가기: 가운데 정렬(번호·화살표 없앰) */
+.portal-skin .quick-links button {
+  justify-content: center;
+}
+
+/* ============ 홈 다섹션 레이아웃 ============ */
+.portal-skin .home-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* 쇼핑(카테고리픽) */
+
+/* 웹툰 */
+
+/* 날씨 */
+.portal-skin .weather-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+.portal-skin .weather-now svg {
+  flex-shrink: 0;
+}
+.portal-skin .weather-now b {
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.portal-skin .weather-now span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.portal-skin .weather-now small {
+  flex-basis: 100%;
+  margin-top: 4px;
+  color: var(--faint);
+  font-size: 11px;
+}
+.portal-skin .weather-hours {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.portal-skin .weather-hours li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.portal-skin .weather-hours small {
+  color: var(--faint);
+  font-size: 10.5px;
+}
+.portal-skin .weather-hours svg {
+  width: 22px;
+  height: 22px;
+}
+.portal-skin .weather-hours b {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 이미지 전달 실패 때 썸네일 자리 */
+.portal-skin .thumb-broken {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border: 1px dashed #e0a9a4;
+  border-radius: 3px;
+  background: #fdecea;
+  color: #b3261e;
+  font-size: 11px;
+}
+
+/* ============ 테크 뉴스 카드(실제 이미지, 클릭 시 원문) ============ */
+
+/* ============ 개발자 인기글(해커뉴스) ============ */
+.portal-skin .hn {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.portal-skin .hn li {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.portal-skin .hn li:last-child {
+  border-bottom: 0;
+}
+.portal-skin .hn .rank {
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.portal-skin .hn a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.portal-skin .hn a:hover {
+  text-decoration: underline;
+  color: var(--link);
+}
+.portal-skin .hn small {
+  color: var(--faint);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* 시세 종목명 클릭 → 거래소 */
+.portal-skin .prices .price-name {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+.portal-skin .prices .price-name:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+/* ============ 다크 테마(포털 본문) ============ */
+:root[data-theme="dark"] .portal-skin {
+  --surface: #161a1b;
+  --ink: #e7e9e6;
+  --sub: #9aa29c;
+  --faint: #727b76;
+  --line: #262d2c;
+  --line-strong: #333b39;
+  --link: #6cb0f0;
+  --brand: #45c98a;
+  --up: #ff6b64;
+  --down: #6cb0f0;
+}
+:root[data-theme="dark"] .portal-skin .tile-open {
+  background: #1a201f;
+}
+:root[data-theme="dark"] .portal-skin .tile-open:hover {
+  background: #203029;
+}
+:root[data-theme="dark"] .portal-skin .thumb-broken {
+  background: #3a2020;
+  border-color: #7a3b3b;
+  color: #ffb1b1;
+}
+:root[data-theme="dark"] .portal-skin .pill.slow,
+:root[data-theme="dark"] .portal-skin .pill.waiting {
+  background: #3f2f14;
+  color: #f0b968;
+}
+:root[data-theme="dark"] .portal-skin .pill.saved {
+  background: #1b2b3d;
+  color: #8fc0f5;
+}
+:root[data-theme="dark"] .portal-skin .tile-broken {
+  background: #2c1a1a;
+}
+:root[data-theme="dark"] .portal-skin .tile-broken b {
+  color: #ff9d97;
+}
+:root[data-theme="dark"] .portal-skin .tile-broken span {
+  color: #d2a09c;
+}
+:root[data-theme="dark"] .portal-skin .scope-label {
+  background: #161a1b;
+  border-color: #262d2c;
+}
+:root[data-theme="dark"] .portal-skin .service-error {
+  background: #2a1a1a;
+  border-color: #5a2e2e;
+  border-left-color: #d23b35;
+}
+:root[data-theme="dark"] .portal-skin .service-error p {
+  color: #f0b4ae;
+}
+:root[data-theme="dark"] .portal-skin .quick-links button:hover {
+  background: #1b2120;
+}
+
+/* ============ 분야별 뉴스(뉴스스탠드형) ============ */
+.portal-skin .news-cats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 18px;
+}
+.portal-skin .news-cat h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand);
+  border-bottom: 2px solid var(--line-strong);
+  padding-bottom: 6px;
+}
+.portal-skin .news-cat ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.portal-skin .news-cat li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.portal-skin .news-cat li:last-child {
+  border-bottom: 0;
+}
+.portal-skin .news-cat a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 12.5px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.portal-skin .news-cat a:hover {
+  text-decoration: underline;
+  color: var(--link);
+}
+
+/* ============ 테크(작은 썸네일 목록) ============ */
+.portal-skin .tech-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.portal-skin .tech-list li {
+  border-bottom: 1px solid var(--line);
+}
+.portal-skin .tech-list li:last-child {
+  border-bottom: 0;
+}
+.portal-skin .tech-list a {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 9px 0;
+  text-decoration: none;
+  color: var(--ink);
+}
+.portal-skin .tech-list img,
+.portal-skin .tech-list .thumb-broken,
+.portal-skin .tech-list .thumb-blank {
+  width: 76px;
+  height: 54px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #f1f3f5;
+}
+.portal-skin .tech-text {
+  min-width: 0;
+}
+.portal-skin .tech-text .t {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.portal-skin .tech-list a:hover .t {
+  text-decoration: underline;
+  color: var(--link);
+}
+.portal-skin .tech-text small {
+  display: block;
+  margin-top: 2px;
+  color: var(--faint);
+  font-size: 11px;
+}
+.portal-skin .thumb-blank {
+  display: block;
+}
+
+/* ============ 바로가기 칩(쇼핑·웹툰 → 실제 서비스) ============ */
+.portal-skin .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.portal-skin .chips a {
+  text-decoration: none;
+  font-size: 12.5px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--surface);
+}
+.portal-skin .chips a:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+@media (max-width: 760px) {
+  .portal-skin .news-cats {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 }

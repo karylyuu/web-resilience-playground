@@ -9,7 +9,7 @@ import {
   rememberVideo,
   restoreVideo,
 } from "./video";
-import { api, number, recordBrowser, time, useLive } from "./api";
+import { api, number, time, useLive } from "./api";
 import type { Feed, MarketData, Post, Profile } from "./types";
 
 export function News({
@@ -22,24 +22,20 @@ export function News({
   const path = query
     ? `/api/search?q=${encodeURIComponent(query)}`
     : "/api/feed";
-  const feed = useLive<Feed>(path, 60000);
+  const feed = useLive<Feed>(path, 3000, query ? undefined : "feed");
   return (
     <section className="news-section">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">FROM THE SOURCES</p>
-          <h2>{query ? `“${query}” 검색 결과` : "지금, 읽을 거리"}</h2>
+          <h2>{query ? `“${query}” 검색 결과` : "뉴스"}</h2>
         </div>
-        <button onClick={feed.refresh} disabled={feed.loading}>
-          {feed.loading ? "불러오는 중…" : "새로 받기 ↻"}
-        </button>
       </div>
       <p className="data-note">
-        연합뉴스 · BBC · CoinDesk 기사를 1분마다 확인해요.
+        출처: 연합뉴스 · BBC · CoinDesk
       </p>
       {feed.error && (
         <ErrorNote
-          message={feed.error}
+          message={feed.error.message}
           stale={Boolean(feed.data)}
           retry={feed.refresh}
         />
@@ -62,7 +58,6 @@ export function News({
           >
             <div className="story-index">
               {String(index + 1).padStart(2, "0")}
-              <span>↗</span>
             </div>
             <small>
               {story.category} · {story.source}
@@ -78,7 +73,7 @@ export function News({
       </div>
       {feed.data?.items.length === 0 && (
         <p className="empty-state">
-          검색 결과가 없어요. 지금 받아 온 기사 제목에서만 찾아요.
+          검색 결과 없음
         </p>
       )}
       <div className="provider-notes">
@@ -97,27 +92,23 @@ export function News({
 }
 
 export function Market({ compact = false }: { compact?: boolean }) {
-  const market = useLive<MarketData>("/api/market", 15000);
+  const market = useLive<MarketData>("/api/market", 1000);
   return (
     <section className="market-section">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">MARKET / SOURCE CONNECTED</p>
           <h2>시세와 환율</h2>
         </div>
-        <button onClick={market.refresh} disabled={market.loading}>
-          {market.loading ? "불러오는 중…" : "새로 받기 ↻"}
-        </button>
       </div>
       {market.error && (
         <ErrorNote
-          message={market.error}
+          message={market.error.message}
           stale={Boolean(market.data)}
           retry={market.refresh}
         />
       )}
       <p className="data-note">
-        업비트 원화 시세 · 15초마다 갱신 · 전일 대비
+        업비트 원화 시세 · 전일 대비
       </p>
       <div className="ticker-grid">
         {market.data?.coins?.data.map((coin) => (
@@ -135,12 +126,8 @@ export function Market({ compact = false }: { compact?: boolean }) {
           </article>
         ))}
       </div>
-      {!market.data?.coins && (
-        <p className="empty-state">
-          {market.loading
-            ? "시세 불러오는 중…"
-            : "시세를 받아 오지 못했어요."}
-        </p>
+      {!market.data?.coins && !market.error && (
+        <p className="empty-state">시세 불러오는 중…</p>
       )}
       {market.data?.coins && (
         <p className="data-note">
@@ -157,7 +144,7 @@ export function Market({ compact = false }: { compact?: boolean }) {
         <>
           <h3 className="subheading">환율</h3>
           <p className="data-note">
-            유럽중앙은행(ECB)의 하루 기준 환율이에요.
+            ECB 일별 기준환율
           </p>
           <div className="fx-grid">
             {market.data?.fx?.data.map((fx) => (
@@ -170,13 +157,13 @@ export function Market({ compact = false }: { compact?: boolean }) {
               </article>
             ))}
           </div>
-          {!market.data?.fx && (
-            <p className="empty-state">환율을 불러오는 중이거나 받아 오지 못했어요.</p>
+          {market.data && !market.data.fx && (
+            <p className="empty-state">환율 데이터 없음</p>
           )}
           {market.data?.fx && (
             <p className="data-note">
               <a href={market.data.fx.source} target="_blank" rel="noreferrer">
-                원본 환율 데이터 ↗
+                원본 환율 데이터
               </a>
               {market.data.fx.stale && ` · 이전 자료 / ${market.data.fx.error}`}
             </p>
@@ -199,7 +186,7 @@ export function MapView() {
   const marker = useRef<L.Marker | null>(null);
   const circle = useRef<L.Circle | null>(null);
   const [message, setMessage] = useState(
-    "지도를 끌거나 확대해 보세요. 처음 위치는 서울시청이에요.",
+    "시작 위치: 서울시청",
   );
   const [locating, setLocating] = useState(false);
   const [coordinates, setCoordinates] = useState({
@@ -220,7 +207,7 @@ export function MapView() {
     ).addTo(instance);
     tiles.on("tileerror", () =>
       setMessage(
-        "지도 일부를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.",
+        "지도 타일 일부 수신 실패",
       ),
     );
     return () => {
@@ -251,13 +238,13 @@ export function MapView() {
     });
     setMessage(
       accuracy
-        ? `현재 위치로 이동했어요. (오차 약 ${number(accuracy, 0)}m)`
-        : "입력한 좌표로 이동했어요.",
+        ? `현재 위치 · 오차 약 ${number(accuracy, 0)}m`
+        : "입력 좌표로 이동",
     );
   };
   const locate = () => {
     if (!navigator.geolocation) {
-      setMessage("이 브라우저에서는 위치 기능을 쓸 수 없어요.");
+      setMessage("위치 기능 미지원 브라우저");
       return;
     }
     setLocating(true);
@@ -271,7 +258,7 @@ export function MapView() {
         setLocating(false);
       },
       (error) => {
-        setMessage(`현재 위치를 가져오지 못했어요: ${error.message}`);
+        setMessage(`위치 확인 실패: ${error.message}`);
         setLocating(false);
       },
       { timeout: 10000, enableHighAccuracy: true },
@@ -287,7 +274,7 @@ export function MapView() {
       Math.abs(latitude) > 90 ||
       Math.abs(longitude) > 180
     ) {
-      setMessage("위도는 -90~90, 경도는 -180~180 사이로 입력해 주세요.");
+      setMessage("위도 -90~90, 경도 -180~180 범위로 입력");
       return;
     }
     move(latitude, longitude);
@@ -300,11 +287,11 @@ export function MapView() {
           <h2>지도</h2>
         </div>
         <button onClick={locate} disabled={locating}>
-          {locating ? "위치 확인 중…" : "내 위치 사용 ⌖"}
+          {locating ? "위치 확인 중…" : "내 위치 사용"}
         </button>
       </div>
       <p className="data-note">
-        위치 권한은 버튼을 누를 때만 물어봐요.
+        위치 권한은 버튼을 누를 때만 요청
       </p>
       <div
         className="interactive-map"
@@ -338,8 +325,7 @@ export function MapView() {
         <button>좌표로 이동</button>
       </form>
       <p className="scope-label">
-        지도는 OpenStreetMap에서 바로 받아 오기 때문에 장애의 영향을 받지
-        않아요.
+        지도 타일: OpenStreetMap 직접 연결 · 장애 주입 대상 아님
       </p>
     </section>
   );
@@ -356,7 +342,7 @@ export function VideoView() {
     event.preventDefault();
     const value = parseVideoId(draft);
     if (!value) {
-      setError("YouTube 영상 주소를 넣어 주세요.");
+      setError("YouTube 주소를 입력하세요");
       return;
     }
     setId(value);
@@ -392,7 +378,7 @@ export function VideoView() {
           target="_blank"
           rel="noreferrer"
         >
-          YouTube에서 열기 ↗
+          YouTube에서 열기
         </a>
       </div>
       <form className="video-form" onSubmit={submit}>
@@ -408,8 +394,7 @@ export function VideoView() {
       </form>
       {error && <p role="alert">{error}</p>}
       <p className="scope-label">
-        영상은 YouTube에서 바로 재생되기 때문에 장애의 영향을 받지 않아요.
-        영상에 따라 재생이 막혀 있을 수 있어요.
+        YouTube 직접 연결 · 장애 주입 대상 아님
       </p>
     </section>
   );
@@ -422,7 +407,7 @@ export function Community({
   profile: Profile | null;
   openLogin: () => void;
 }) {
-  const feed = useLive<{ posts: Post[] }>("/api/community", 4000);
+  const feed = useLive<{ posts: Post[] }>("/api/community", 3000, "community");
   const [draft, setDraft] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -442,7 +427,7 @@ export function Community({
       feed.refresh();
       return true;
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "글을 올리지 못했어요.");
+      setMessage(error instanceof Error ? error.message : "게시 실패");
       return false;
     } finally {
       setBusy(false);
@@ -454,25 +439,21 @@ export function Community({
   };
   return (
     <section>
-      <p className="eyebrow">SMALL TALKS, REAL CONNECTIONS</p>
       <h2>카페</h2>
-      <p className="data-note">
-        새 글은 4초마다 확인해요.
-      </p>
       {profile ? (
         <form className="post-form" onSubmit={submit}>
           <label>
-            {profile.name}의 이야기
+            글쓰기
             <textarea
               required
               maxLength={1000}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
-              placeholder="오늘의 음악, 발견한 장소, 관찰한 변화를 남겨 보세요."
+              placeholder="내용 입력"
             />
           </label>
           <button disabled={busy || !draft.trim()}>
-            {busy ? "전송 중…" : "기록 남기기 ↗"}
+            {busy ? "등록 중…" : "등록"}
           </button>
         </form>
       ) : (
@@ -481,14 +462,14 @@ export function Community({
       {message && <ErrorNote message={message} />}
       {feed.error && (
         <ErrorNote
-          message={feed.error}
+          message={feed.error.message}
           stale={Boolean(feed.data)}
           retry={feed.refresh}
         />
       )}
       {feed.data?.posts.length === 0 && (
         <p className="empty-state">
-          아직 글이 없어요. 첫 글을 남겨 보세요.
+          게시글 없음
         </p>
       )}
       <div className="posts">
@@ -567,50 +548,11 @@ export function ErrorNote({
     <div className="service-error" role="status">
       <strong>
         {stale
-          ? "새 내용을 받지 못해 이전 내용을 보여 주고 있어요."
-          : "불러오지 못했어요."}
+          ? "저장된 데이터"
+          : "내용을 볼 수 없음"}
       </strong>
       <p>{message}</p>
       {retry && <button onClick={retry}>다시 시도</button>}
-    </div>
-  );
-}
-
-export function LabImage({ version }: { version: number }) {
-  const [failed, setFailed] = useState(false);
-  const [requestId] = useState(() => crypto.randomUUID());
-  const started = useRef(0);
-  useEffect(() => {
-    started.current = performance.now();
-  }, [version]);
-  return (
-    <div className="cover-art">
-      <img
-        src={`/api/assets/cover.svg?v=${version}&rid=${requestId}`}
-        alt="연결된 궤도를 표현한 실험용 그래픽"
-        onLoad={() => {
-          setFailed(false);
-          recordBrowser(
-            "image-loaded",
-            "/api/assets/cover.svg",
-            "이미지 디코딩·로드 완료",
-            performance.now() - started.current,
-            requestId,
-          );
-        }}
-        onError={() => {
-          setFailed(true);
-          recordBrowser(
-            "image-error",
-            "/api/assets/cover.svg",
-            "브라우저 img error 이벤트",
-            performance.now() - started.current,
-            requestId,
-          );
-        }}
-      />
-      {failed && <span>이미지를 불러오지 못했어요.</span>}
-      <small>실험용 이미지</small>
     </div>
   );
 }
