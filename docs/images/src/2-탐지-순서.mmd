@@ -1,0 +1,15 @@
+sequenceDiagram
+  autonumber
+  participant B as 브라우저
+  participant S as 실험 서버
+  participant T as 기록 · 판정
+  Note over T: 늘 재는 것<br/>메모리 정리(GC) 5ms 이상<br/>20ms 타이머가 25ms 이상 늦은 구간
+  B->>B: 요청 ID 만들기, 시작 시각 기록
+  B->>S: GET /api/market<br/>X-Client-Request-Id
+  S->>T: 서버 기록<br/>응답 코드, 처리 시간, 걸린 장애
+  S-->>B: 응답 (또는 연결 끊김)
+  B->>B: 내용 검사<br/>읽히는가, 값이 있는가, 종류가 맞는가
+  B->>T: 브라우저 기록<br/>실제로 기다린 시간, 쓸 수 있었는지, 이유
+  T->>T: 같은 ID로 합치기<br/>기다린 구간과 멈춤 구간이 겹친 시간 계산
+  T->>T: 판정 규칙 적용
+  T-->>B: 판정 알림 (WebSocket)

@@ -1,0 +1,19 @@
+flowchart TD
+  s(["시작<br/>기능 하나 · 장애 4가지 · 회 수 N · 요청 수 K"]) --> prep["고정 데이터로 바꾸고 모든 창의 화면 요청을 멈춤"]
+  prep --> one
+  subgraph one["한 회 (장애 4가지를 차례로 N회씩 반복)"]
+    direction LR
+    off["모든 장애 끄고<br/>요청이 다 끝날 때까지<br/>기다림"] --> c["대조군<br/>요청 K개를<br/>0 ~ K×300ms 사이<br/>무작위 시각에 보냄"]
+    c --> on["장애 켜고<br/>준비될 때까지<br/>기다림"]
+    on --> t["실험군<br/>같은 방법으로<br/>K개"]
+    t --> post["장애 끄고<br/>두 묶음의 요청 ID를<br/>서버에 보냄"]
+  end
+  one --> judge["서버: 요청마다 판정하고, 같은 문제가 2개 이상이면 그 회의 답으로 봄"]
+  judge --> rec["실험군의 답이 켠 장애와 같으면 찾음, 대조군의 답이 정상이 아니면 헛경보<br/>서버 기록만으로도 같은 계산"]
+  rec --> fin(["모든 회가 끝나면 저장: 파일 · 결과 화면 · Excel<br/>측정 PC와 장애의 세기 함께"])
+  classDef box fill:#eef3fb,stroke:#3a5f9e,color:#1b2a41
+  classDef ctl fill:#f4f4f4,stroke:#8a8a8a,color:#333
+  classDef trt fill:#fdecec,stroke:#b42318,color:#4a0f0a
+  class prep,off,on,post,judge,rec box
+  class c ctl
+  class t trt

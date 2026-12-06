@@ -1,0 +1,23 @@
+flowchart TD
+  s(["시작<br/>API 장애를 걸 기능 하나 · 회 수 N · 기능당 요청 K"]) --> one
+  subgraph one["한 회 (장애 4가지를 차례로 N회씩 반복)"]
+    direction LR
+    off["장애 끔"] --> c["대조군<br/>일곱 기능에<br/>K개씩 무작위<br/>시각에 보냄"]
+    c --> kind{"어떤 장애"}
+    kind -- "API 장애" --> onA["고른 기능에만 켬"]
+    kind -- "자원 부족" --> onR["서버 전체에 켬"]
+    onA --> t["실험군<br/>일곱 기능에<br/>K개씩"]
+    onR --> t
+  end
+  one --> j["기능마다 판정: 같은 문제가 2개 이상이면 그 기능은 영향받음"]
+  j --> e["영향받은 기능이 예상한 기능과 모두 같으면 정확히 짚음<br/>예상: API 장애는 고른 기능 하나, 자원 부족은 일곱 기능 모두"]
+  e --> cl["대조군에서 영향받은 기능이 없으면 깨끗한 회"]
+  cl --> fin(["모든 회가 끝나면 기능별 영향 표 · 저장"])
+  classDef box fill:#eef3fb,stroke:#3a5f9e,color:#1b2a41
+  classDef ask fill:#fff7e6,stroke:#b7791f,color:#3d2a00
+  classDef ctl fill:#f4f4f4,stroke:#8a8a8a,color:#333
+  classDef trt fill:#fdecec,stroke:#b42318,color:#4a0f0a
+  class off,onA,onR,j,e,cl box
+  class kind ask
+  class c ctl
+  class t trt
