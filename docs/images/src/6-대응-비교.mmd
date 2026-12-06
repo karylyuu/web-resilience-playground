@@ -1,0 +1,22 @@
+flowchart TD
+  s(["시작<br/>장애 하나 · 쌍 N · 제한 150ms · 대상 시세·환율"]) --> keep["장애를 켜기 전에 한 번 받아 저장본으로 둠"]
+  keep --> arm["장애 켬<br/>35초마다 다시 켬 (60초 자동 꺼짐 방지)"]
+  arm --> pair["쌍 시작<br/>두 요청을 무작위 순서로, 각각 0 ~ 0.8초 쉬고 보냄"]
+  pair --> plain["대응 끔<br/>답이 올 때까지 기다림"]
+  pair --> guard{"대응 켬<br/>150ms 안에<br/>쓸 수 있는 답?"}
+  guard -- 예 --> g1["그 답을 씀<br/>저장본 갱신"]
+  guard -- 아니오 --> g2["저장본을 보여 줌<br/>몇 초 전 데이터인지 기록"]
+  plain --> rec["쓸 수 있었나 · 대기 시간 기록"]
+  g1 --> rec
+  g2 --> rec
+  rec --> more{"N쌍 끝?"}
+  more -- 아니오 --> pair
+  more -- 예 --> fin(["장애 끄고 저장"])
+  classDef box fill:#eef3fb,stroke:#3a5f9e,color:#1b2a41
+  classDef ask fill:#fff7e6,stroke:#b7791f,color:#3d2a00
+  classDef ctl fill:#f4f4f4,stroke:#8a8a8a,color:#333
+  classDef trt fill:#fdecec,stroke:#b42318,color:#4a0f0a
+  class keep,arm,pair,rec,g1,g2 box
+  class more ask
+  class plain ctl
+  class guard trt

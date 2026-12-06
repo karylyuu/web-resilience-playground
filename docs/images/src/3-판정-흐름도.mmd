@@ -1,0 +1,26 @@
+flowchart TD
+  start(["같은 ID의 서버 기록 + 브라우저 기록"]) --> q0{"브라우저 기록이 있고<br/>취소되지 않았나"}
+  q0 -- 아니오 --> u["기록 없음<br/>판정하지 않음"]
+  q0 -- 예 --> q1{"서버가 응답을 보냈나"}
+  q1 -- 아니오 --> v1["API 중단"]
+  q1 -- 예 --> q2{"응답 코드 400 이상"}
+  q2 -- 예 --> v2["서버 오류"]
+  q2 -- 아니오 --> q3{"브라우저가 내용을 썼나<br/>읽힘 · 값 있음 · 종류 맞음"}
+  q3 -- 아니오 --> v3["데이터 손상"]
+  q3 -- 예 --> q4{"기다린 시간<br/>100ms 이상"}
+  q4 -- 아니오 --> ok["정상"]
+  q4 -- 예 --> q5{"메모리 정리로 멈춘 시간이<br/>대기의 30% 이상이고<br/>계산 멈춤보다 긴가"}
+  q5 -- 예 --> v5["메모리 과부하"]
+  q5 -- 아니오 --> q6{"계산으로 멈춘 시간이<br/>대기의 30% 이상"}
+  q6 -- 예 --> v6["CPU 과부하"]
+  q6 -- 아니오 --> q7{"서버 처리 시간이<br/>대기의 절반 이상"}
+  q7 -- 예 --> v7["처리 지연"]
+  q7 -- 아니오 --> v8["원인 미상 지연"]
+  classDef ask fill:#fff7e6,stroke:#b7791f,color:#3d2a00
+  classDef bad fill:#fdecec,stroke:#b42318,color:#4a0f0a
+  classDef good fill:#e9f6ee,stroke:#2f7d4f,color:#0f3320
+  classDef none fill:#f4f4f4,stroke:#8a8a8a,color:#333
+  class q0,q1,q2,q3,q4,q5,q6,q7 ask
+  class v1,v2,v3,v5,v6,v7,v8 bad
+  class ok good
+  class u,start none

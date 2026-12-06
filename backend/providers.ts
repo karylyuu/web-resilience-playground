@@ -30,7 +30,9 @@ async function source<T>(
     throw new Error(`${key}: 외부 공급자 재시도 대기 중`);
   }
   const running = pending.get(key);
-  if (running) return running as Promise<Cached<T>>;
+  // 한 번 받아 둔 값이 있으면 그것을 먼저 주고 뒤에서 새로 받는다. 외부 사이트가
+  // 느린 것이 이 서버의 지연으로 섞여 들어오지 않게 한다.
+  if (running) return previous ?? (running as Promise<Cached<T>>);
   const task = (async () => {
     try {
       const response = await fetch(url, {
@@ -61,8 +63,16 @@ async function source<T>(
     }
   })();
   pending.set(key, task);
+  if (previous) {
+    task.catch(() => undefined);
+    return previous;
+  }
   return task;
 }
+
+/** 서버를 켤 때 미리 한 번 받아 둔다. 첫 화면이 외부 사이트를 기다리지 않게. */
+export const warmUp = () =>
+  Promise.allSettled([news(), market(), weather(), tech(), popular(), sections()]);
 
 export type Story = {
   id: string;
@@ -71,11 +81,13 @@ export type Story = {
   publishedAt: string | null;
   source: string;
   category: string;
+  image: string | null;
 };
-const feeds = [
+type FeedMeta = { name: string; category: string; url: string };
+const feeds: FeedMeta[] = [
   {
     name: "연합뉴스",
-    category: "최신 뉴스",
+    category: "주요",
     url: "https://www.yna.co.kr/rss/news.xml",
   },
   {
@@ -90,39 +102,62 @@ const feeds = [
   },
 ];
 
+// RSS 한 건에서 썸네일 이미지 URL을 뽑는다(매체마다 태그가 달라 여러 곳을 본다).
+function rssImage(item: Record<string, unknown>): string | null {
+  const pick = (node: unknown): string | null => {
+    const one = Array.isArray(node) ? node.at(-1) : node;
+    const url =
+      one && typeof one === "object"
+        ? (one as Record<string, unknown>)["@_url"]
+        : one;
+    return typeof url === "string" && /^https:\/\//.test(url) ? url : null;
+  };
+  return (
+    pick(item["media:thumbnail"]) ??
+    pick(item["media:content"]) ??
+    pick(item.enclosure) ??
+    null
+  );
+}
+
+function rssStories(xmlText: string, feed: FeedMeta): Story[] {
+  const parser = new XMLParser({
+    ignoreAttributes: false,
+    processEntities: false,
+  });
+  const parsed = parser.parse(xmlText);
+  const raw = parsed?.rss?.channel?.item;
+  if (!raw) throw new Error(`${feed.name}: RSS 항목 없음`);
+  return (Array.isArray(raw) ? raw : [raw])
+    .slice(0, 12)
+    .flatMap((item): Story[] => {
+      const url = String(item.link ?? "").replace(/&amp;/g, "&");
+      if (!/^https:\/\//.test(url)) return [];
+      const timestamp = Date.parse(String(item.pubDate ?? ""));
+      return [
+        {
+          id: createHash("sha256").update(url).digest("hex").slice(0, 16),
+          title: String(item.title ?? "")
+            .replace(/<[^>]*>/g, "")
+            .slice(0, 250),
+          url,
+          publishedAt: Number.isFinite(timestamp)
+            ? new Date(timestamp).toISOString()
+            : null,
+          source: feed.name,
+          category: feed.category,
+          image: rssImage(item),
+        },
+      ];
+    });
+}
+
 export async function news(query = "") {
   const results = await Promise.allSettled(
     feeds.map((feed) =>
-      source(feed.name, feed.url, 60000, async (response) => {
-        const parser = new XMLParser({
-          ignoreAttributes: false,
-          processEntities: false,
-        });
-        const parsed = parser.parse(await response.text());
-        const raw = parsed?.rss?.channel?.item;
-        if (!raw) throw new Error(`${feed.name}: RSS 항목 없음`);
-        return (Array.isArray(raw) ? raw : [raw])
-          .slice(0, 12)
-          .flatMap((item): Story[] => {
-            const url = String(item.link ?? "").replace(/&amp;/g, "&");
-            if (!/^https:\/\//.test(url)) return [];
-            const timestamp = Date.parse(String(item.pubDate ?? ""));
-            return [
-              {
-                id: createHash("sha256").update(url).digest("hex").slice(0, 16),
-                title: String(item.title ?? "")
-                  .replace(/<[^>]*>/g, "")
-                  .slice(0, 250),
-                url,
-                publishedAt: Number.isFinite(timestamp)
-                  ? new Date(timestamp).toISOString()
-                  : null,
-                source: feed.name,
-                category: feed.category,
-              },
-            ];
-          });
-      }),
+      source(feed.name, feed.url, 60000, async (response) =>
+        rssStories(await response.text(), feed),
+      ),
     ),
   );
   const providers = results.map((result, index) =>
@@ -155,7 +190,7 @@ export async function market() {
   const coins = source(
     "Upbit",
     "https://api.upbit.com/v1/ticker?markets=KRW-BTC,KRW-ETH,KRW-XRP",
-    5000,
+    1000,
     async (response) => {
       const values = (await response.json()) as Array<{
         market: string;
@@ -219,5 +254,145 @@ export async function market() {
         ? [String(result.reason?.message ?? result.reason)]
         : [],
     ),
+  };
+}
+
+// 날씨: Open-Meteo 공개 API(키 불필요). 서울 기준 현재 + 6시간 예보.
+const weatherText = (code: number) => {
+  if (code === 0) return { text: "맑음", icon: "sun" };
+  if (code <= 2) return { text: "구름 조금", icon: "part" };
+  if (code === 3) return { text: "흐림", icon: "cloud" };
+  if (code <= 48) return { text: "안개", icon: "fog" };
+  if (code <= 57) return { text: "이슬비", icon: "rain" };
+  if (code <= 67) return { text: "비", icon: "rain" };
+  if (code <= 77) return { text: "눈", icon: "snow" };
+  if (code <= 82) return { text: "소나기", icon: "rain" };
+  if (code <= 86) return { text: "눈", icon: "snow" };
+  return { text: "뇌우", icon: "storm" };
+};
+
+export async function weather() {
+  return source(
+    "Open-Meteo 서울",
+    "https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code&forecast_hours=7&timezone=Asia%2FSeoul",
+    600000,
+    async (response) => {
+      const raw = (await response.json()) as {
+        current?: {
+          temperature_2m: number;
+          relative_humidity_2m: number;
+          weather_code: number;
+          wind_speed_10m: number;
+        };
+        hourly?: { time: string[]; temperature_2m: number[]; weather_code: number[] };
+      };
+      const current = raw.current;
+      if (!current || !Number.isFinite(current.temperature_2m))
+        throw new Error("Open-Meteo: 날씨 형식 오류");
+      const times = raw.hourly?.time ?? [];
+      const hourly = times.slice(1, 7).map((at, index) => ({
+        at,
+        tempC: raw.hourly!.temperature_2m[index + 1],
+        ...weatherText(raw.hourly!.weather_code[index + 1]),
+      }));
+      return {
+        city: "서울",
+        tempC: current.temperature_2m,
+        humidity: current.relative_humidity_2m,
+        wind: current.wind_speed_10m,
+        ...weatherText(current.weather_code),
+        hourly,
+      };
+    },
+  );
+}
+
+// 테크 뉴스(BBC) — 썸네일 이미지가 있어 카드형으로 보여준다. 뉴스 캐시와
+// 겹치지 않도록 별도 키를 쓴다.
+export async function tech() {
+  const url = "https://feeds.bbci.co.uk/news/technology/rss.xml";
+  return source("BBC 테크 카드", url, 60000, async (response) =>
+    rssStories(await response.text(), {
+      name: "BBC Technology",
+      category: "테크",
+      url,
+    }),
+  );
+}
+
+export type PopularStory = {
+  id: string;
+  title: string;
+  url: string;
+  points: number;
+  author: string;
+  comments: number;
+};
+
+// 해커뉴스 인기글(Algolia front_page) — 실제 외부 링크로 연결되는 목록.
+export async function popular() {
+  return source(
+    "Hacker News",
+    "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=12",
+    120000,
+    async (response) => {
+      const raw = (await response.json()) as {
+        hits?: Array<{
+          objectID: string;
+          title?: string;
+          url?: string;
+          points?: number;
+          author?: string;
+          num_comments?: number;
+        }>;
+      };
+      const hits = raw.hits;
+      if (!Array.isArray(hits) || !hits.length)
+        throw new Error("Hacker News: 형식 오류");
+      return hits
+        .filter((hit) => hit.title)
+        .slice(0, 9)
+        .map((hit): PopularStory => ({
+          id: hit.objectID,
+          title: String(hit.title).slice(0, 200),
+          url:
+            hit.url && /^https?:\/\//.test(hit.url)
+              ? hit.url
+              : `https://news.ycombinator.com/item?id=${hit.objectID}`,
+          points: hit.points ?? 0,
+          author: hit.author ?? "",
+          comments: hit.num_comments ?? 0,
+        }));
+    },
+  );
+}
+
+// 분야별 뉴스(연합뉴스 경제·스포츠·연예) — 네이버 뉴스스탠드처럼 카테고리로 묶는다.
+const sectionFeeds: FeedMeta[] = [
+  { name: "경제", category: "경제", url: "https://www.yna.co.kr/rss/economy.xml" },
+  { name: "스포츠", category: "스포츠", url: "https://www.yna.co.kr/rss/sports.xml" },
+  { name: "연예", category: "연예", url: "https://www.yna.co.kr/rss/entertainment.xml" },
+];
+
+export async function sections() {
+  const results = await Promise.allSettled(
+    sectionFeeds.map((feed) =>
+      source(`연합 ${feed.name}`, feed.url, 120000, async (response) =>
+        rssStories(await response.text(), feed),
+      ),
+    ),
+  );
+  return {
+    sections: sectionFeeds.map((feed, index) => {
+      const result = results[index];
+      return {
+        name: feed.name,
+        items: result.status === "fulfilled" ? result.value.data.slice(0, 5) : [],
+        error:
+          result.status === "rejected"
+            ? String(result.reason?.message ?? result.reason)
+            : null,
+      };
+    }),
   };
 }

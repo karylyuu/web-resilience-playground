@@ -1,0 +1,27 @@
+flowchart TB
+  subgraph B["브라우저"]
+    direction LR
+    P["포털 화면<br/>홈 · 뉴스 · 시세·환율 · 카페 …"]
+    L["계측기<br/>장애 켜기 · 반복 실험 · 대응"]
+  end
+  subgraph S["실험 서버 (Node.js, Express)"]
+    direction LR
+    F["장애 주입<br/>API 중단 · 데이터 손상<br/>CPU · 메모리 과부하"]
+    A["데이터 API<br/>기능 7개"]
+    C["외부 데이터 보관<br/>받아 둔 값을 먼저 줌"]
+    R["기록<br/>서버 기록 · 멈춤 구간"]
+    J["판정<br/>두 기록 비교"]
+    X["실험 기록<br/>JSON 파일 · Excel"]
+    F --> A --> C
+    R --> J --> X
+  end
+  E[("외부 서비스<br/>연합뉴스 · BBC · Upbit<br/>Frankfurter · Open-Meteo · HN")]
+  P -- "① 요청 + 요청 ID" --> F
+  A -- "② 응답 코드 · 처리 시간" --> R
+  P -. "③ 브라우저 기록" .-> R
+  L <== "④ WebSocket" ==> J
+  C -- "주기적으로 받음" --> E
+  classDef box fill:#eef3fb,stroke:#3a5f9e,color:#1b2a41
+  classDef ext fill:#f4f4f4,stroke:#8a8a8a,color:#333
+  class P,L,F,A,C,R,J,X box
+  class E ext
