@@ -2,16 +2,16 @@
 **/node_modules/
 frontend/dist/
 
-# Local observations and generated QA artifacts
-.local-observations/
-deliverables/qa_clp/
-
-# Local document-authoring helpers and generated submission files
+# Submission documents and their build helpers (deck, paper, forms) stay on this PC
 deliverables/
-tools/
 
-# Runtime data produced on an individual machine
-backend/data/
+# Runtime data produced on an individual machine. The 2026-11-30 measurement that the final report
+# cites is kept in the repository.
+backend/data/*
+!backend/data/2026-11-30/
+
+# Local editor and assistant settings
+.claude/
 
 # Local environment settings
 .env
