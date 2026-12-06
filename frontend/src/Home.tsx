@@ -319,7 +319,7 @@ export function HomeBoard({ navigate }: { navigate: (page: string) => void }) {
             )}
           </Tile>
 
-          <Tile title="증시·환율" live={market} onOpen={() => navigate("market")}>
+          <Tile title="시세·환율" live={market} onOpen={() => navigate("market")}>
             <ul className="prices">
               {market.data?.coins?.data.map((coin) => (
                 <li key={coin.symbol}>

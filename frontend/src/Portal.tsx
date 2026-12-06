@@ -535,7 +535,7 @@ function CommentForm({
   );
 }
 
-export function ErrorNote({
+function ErrorNote({
   message,
   stale = false,
   retry,

@@ -6,7 +6,7 @@ import { inScope } from "./features";
 import { systemCpuPercent } from "./host";
 
 export type Phase = "baseline" | "active" | "recovery" | "mixed";
-export type Context = {
+type Context = {
   runId: string;
   segment: number;
   phase: Phase;
@@ -48,7 +48,7 @@ export type ResourceSample = Context & {
   cores: number;
   inFlight: number;
 };
-export type BrowserSample = Context & {
+type BrowserSample = Context & {
   at: string;
   requestId: string | null;
   route: string;
@@ -400,7 +400,7 @@ export type Verdict =
   | "memory-latency"
   | "hidden-latency"
   | "unknown";
-// 정상 요청의 대기는 10~20ms. 그 몇 배를 지연 기준으로 둔다.
+// 장애가 없을 때 요청의 대기는 이 PC에서 3ms 안팎. 그보다 훨씬 긴 값을 지연 기준으로 둔다.
 export const SLOW_MS = 100;
 const SERVER_SHARE = 0.5;
 const STALL_SHARE = 0.3;
@@ -495,7 +495,7 @@ export const judged = (sample: RequestSample) => ({
   serverProblem: serverOnly(sample),
   ...classify(sample),
 });
-export type JudgedSample = ReturnType<typeof judged>;
+type JudgedSample = ReturnType<typeof judged>;
 
 // 서버 기록과 브라우저 기록이 모두 모인 순간 판정해 바로 알린다. 기다린 요청은 GC
 // 기록이 한 박자 늦게 들어오므로 그만큼만 미룬다.

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { time } from "./api";
 
-export type Point = { at: number; value: number };
-export type Line = { key: string; name: string; color: string; points: Point[] };
+type Point = { at: number; value: number };
+type Line = { key: string; name: string; color: string; points: Point[] };
 export type Band = { from: number; to: number; label: string };
 
 // 눈금은 0에서 시작하는 보통 눈금. 1, 2, 5 단위로 끊는다.

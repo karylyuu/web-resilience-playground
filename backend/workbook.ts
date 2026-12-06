@@ -584,7 +584,7 @@ function addDefenseSummary(
       "그중 저장본",
       "사용자 대기, 대응 끔 (ms)",
       "사용자 대기, 대응 켬 (ms)",
-      "저장본 나이 (초)",
+      "저장본: 몇 초 전 데이터",
       "한도 (ms)",
     ],
     rows.map(({ run, off, on }) => [
@@ -665,7 +665,7 @@ function addDefenseSummary(
         "쓸 수 있었던 요청, 대응 켬",
         "사용자 대기, 대응 끔 (ms)",
         "사용자 대기, 대응 켬 (ms)",
-        "저장본 나이 (초)",
+        "저장본: 몇 초 전 데이터",
         "장애 상태가 어긋난 요청",
       ],
       [...defenses].reverse().map((run) => {

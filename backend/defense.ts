@@ -11,7 +11,7 @@ import type { Environment } from "./verification";
  * 섞어 보낸 결과를 보관한다. 시간과 쓸 수 있었는지는 브라우저가 잰 값이고, 그때 장애가
  * 정말 켜져 있었는지는 서버가 같은 요청 번호로 확인한다.
  */
-export type DefenseTrial = {
+type DefenseTrial = {
   id: string;
   /** 사용자가 기다린 시간. */
   ms: number;

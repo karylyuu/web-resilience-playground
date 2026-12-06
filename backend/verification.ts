@@ -17,7 +17,7 @@ import type { Load, Verdict } from "./telemetry";
  *                 두 기록 비교    서버 기록과 브라우저 기록을 요청 ID로 짝지어 본다.
  *   반복        N회. 대조군에서 문제가 나오면 오탐, 실험군에서 못 찾으면 놓침이다.
  */
-export type Outcome =
+type Outcome =
   | "correct"
   | "missed"
   | "false-alarm"
@@ -140,7 +140,7 @@ export type Trial = {
   /** 창이 가려진 채 쟀는가(시간이 부정확해질 수 있다). */
   hidden: boolean;
 };
-export type Condition = {
+type Condition = {
   key: string;
   label: string;
   expect: Verdict;

@@ -21,7 +21,7 @@ import type { Environment, Reading } from "./verification";
  *   영향      한 기능의 요청 중 같은 문제가 2개 이상이면 그 기능은 영향을 받은 것이다.
  *   맞음      영향받았다고 판정한 기능이 실제로 장애를 건 기능과 정확히 같을 때.
  */
-export type FeatureReading = {
+type FeatureReading = {
   path: string;
   requests: Reading[];
   /** 이 기능에 대한 판정. */

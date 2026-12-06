@@ -9,7 +9,7 @@ import { shapeProblem } from "./shape";
 import type { Diagnostic, RequestSample, ResourceSample, Scope } from "./types";
 
 let currentScope: Partial<Scope> = {};
-export function setObservationScope(scope: Scope) {
+function setObservationScope(scope: Scope) {
   currentScope = {
     runId: scope.runId,
     segment: scope.segment,
@@ -142,7 +142,7 @@ function setChannelRevisions(next: Record<string, number> | undefined) {
   revisionListeners.forEach((listener) => listener());
 }
 /** 채널의 현재 revision(없으면 0). 서버가 변경을 감지할 때마다 증가. */
-export function useChannelRevision(channel?: string) {
+function useChannelRevision(channel?: string) {
   return useSyncExternalStore(
     (listener) => {
       revisionListeners.add(listener);
@@ -316,7 +316,7 @@ export function useLabStream() {
 
 /** 요청이 왜 실패했는지. */
 export type FailKind = "unreachable" | "broken" | "status" | "timeout";
-export class ApiError extends Error {
+class ApiError extends Error {
   kind: FailKind;
   constructor(kind: FailKind, message: string) {
     super(message);

@@ -214,7 +214,7 @@ export type ExperimentTrial = {
   foreign: number;
   hidden: boolean;
 };
-export type SideSummary = {
+type SideSummary = {
   requests: number;
   waitMs: number | null;
   serverMs: number | null;
@@ -277,7 +277,7 @@ export type ImpactFeature = Feature & {
   control: ImpactSide;
   treated: ImpactSide;
 };
-export type ImpactSide = {
+type ImpactSide = {
   /** 영향받았다고 판정한 회 수. */
   affected: number;
   waitMs: number | null;
@@ -300,7 +300,7 @@ export type ImpactTrial = {
   foreign: number;
   hidden: boolean;
 };
-export type ImpactReading = {
+type ImpactReading = {
   path: string;
   requests: ExperimentReading[];
   verdict: Verdict;

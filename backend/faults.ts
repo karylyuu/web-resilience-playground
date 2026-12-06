@@ -76,7 +76,7 @@ export function faultState() {
   }));
 }
 
-export function hasFault(key: FaultKey) {
+function hasFault(key: FaultKey) {
   return enabled.has(key);
 }
 /** 이 장애가 이 주소에 걸려 있는가. */

@@ -135,7 +135,7 @@ export function Defense({
   const rows: [string, (side: DefenseSide) => string][] = [
     ["쓸 수 있었던 요청", (side) => `${side.ok} / ${side.count}`],
     ["그중 저장본", (side) => `${side.saved}건`],
-    ["저장본 나이 (평균)", (side) => formatMs(side.ageMs)],
+    ["몇 초 전 데이터 (평균)", (side) => formatMs(side.ageMs)],
     ["사용자 대기 (평균)", (side) => formatMs(side.meanMs)],
   ];
   return (
